@@ -1,18 +1,42 @@
+/* Base */
+
 :root {
-    --primary-color: #F6F6F6;
-    --secondary-color: #3926e1;
-    --third-color: #2e2b31;
-    --fourth-color: #A8ADC9;
-    --fitfh-color: #d3d7ec;
-    --sixth-color: #000A24;
+    --brand__main: #3926e1;
+    --brand__main-hover: #4b3be0;
+    --brand__secondary: #000A24;
+    --brand__secondary-hover: #1e2a47;
 
-    --blue-color: #295CFB;
-    --green-color: #139055;
-    --yellow-color: #FE9E19;
-    --red-color: #FC4B51;
-    --teal-color: #35BDBD;
+    --border__color: rgba(255, 255, 255, .1);
 
-    --border-radius: 8px;
+    --input__bg: #16203C;
+
+    --text__main: #1E293B;
+    --text__sub-text: #64748B;
+    --text__muted: #acbfda;
+    --text__light: #fafafa;
+
+    --color__blue: #295CFB;
+    --color__green: #139055;
+    --color__yelow: #FE9E19;
+    --color__red: #FC4B51;
+    --color__teal: #35BDBD;
+    --color__purple: #8726e1;
+
+    --radius__small: 6px;
+    --radius__medium: 10px;
+    --radius__large: 14px;
+
+    --gap__small: 6px;
+    --gap__medium: 10px;
+
+    --padding__small: 6px;
+    --padding__medium: 10px;
+
+    --border-radius__small: 6px;
+    --border-radius__medium: 10px;
+
+    --smooth-transition__time: .3s;
+    --menu__options-transition: .2s;
 }
 
 * {
@@ -20,6 +44,14 @@
     margin: 0;
     box-sizing: content-box;
     font-family: "Roboto", sans-serif;
+    color: var(--text__main);
+    flex-wrap: wrap;
+    outline: none;
+}
+
+*:focus-visible {
+    outline: 2px solid #3795ff;
+    border-radius: var(--border-radius__small);
 }
 
 html {
@@ -29,4 +61,453 @@ html {
 
 body {
     width: 100%;
+}
+
+a {
+    text-decoration: none;
+}
+
+ul {
+    list-style-type: none;
+}
+
+input {
+    background-color: var(--input__bg);
+    border: 1px solid var(--border__color);
+    border-radius: var(--border-radius__small);
+    padding: var(--padding__medium);
+    color: var(--text__light);
+    transition:
+        border .1s ease;
+}
+
+input::placeholder {
+    color: var(--text__sub-text);
+}
+
+input:focus {
+    border: 1px solid var(--brand__main-hover);
+}
+
+.btn {
+    background-color: var(--brand__main);
+    border: 0;
+    padding: var(--padding__medium);
+    border-radius: var(--border-radius__medium);
+    transition:
+        background-color var(--smooth-transition__time) ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+    background-color: var(--brand__main-hover);
+}
+
+.btn i,
+.btn {
+    color: var(--text__light);
+    font-weight: bold;
+    font-size: small;
+}
+
+main {
+    display: grid;
+    grid-template-columns: minmax(0, 200px) minmax(0, 1fr) minmax(0, 300px);
+}
+
+/* Header */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--brand__secondary);
+    display: flex;
+    gap: var(--gap__medium);
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--padding__medium);
+}
+
+.nav-ul__header {
+    display: flex;
+    justify-content: center;
+    gap: var(--gap__medium);
+}
+
+.nav-ul__header li a {
+    padding: var(--padding__small);
+    border-radius: var(--border-radius__small);
+    transition:
+        background-color var(--smooth-transition__time) ease;
+}
+
+.nav-ul__header li a:hover,
+.nav-ul__header li a:focus-visible {
+    background-color: var(--brand__secondary-hover);
+}
+
+.nav-ul__header li a i,
+.nav-ul__header li a span {
+    color: var(--text__muted);
+    transition: color var(--smooth-transition__time) ease;
+}
+
+.nav-ul__header li a:hover i,
+.nav-ul__header li a:focus-visible i,
+.nav-ul__header li a:hover span,
+.nav-ul__header li a:focus-visible span {
+    color: var(--text__light);
+}
+
+/* User Menu */
+
+.user-menu__option {
+    display: flex;
+    gap: var(--gap__small);
+    width: 100%;
+    border: 0;
+    background-color: transparent;
+}
+
+#user-menu__main {
+    anchor-name: --user-menu__main;
+    display: flex;
+    align-items: center;
+    gap: var(--gap__small);
+}
+
+#user-menu__icon {
+    width: 50px;
+    aspect-ratio: 1/1;
+    object-fit: contain;
+    border-radius: 100%;
+    border: 1px solid var(--border__color)
+}
+
+#user-menu__dropdown {
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    anchor-name: --user-menu__dropdown;
+    border: 0;
+}
+
+#user-menu__dropdown i {
+    color: var(--text__muted);
+    font-size: large;
+    margin: 5px;
+    background-color: transparent;
+    border-radius: 100%;
+    aspect-ratio: 1/1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition:
+        color var(--smooth-transition__time) ease,
+        background-color var(--smooth-transition__time) ease,
+        rotate var(--menu__options-transition) ease
+}
+
+#user-menu__dropdown:hover i,
+#user-menu__dropdown:focus-visible i {
+    background-color: var(--brand__secondary-hover);
+    color: var(--text__light);
+}
+
+#user-menu__dropdown:has(+ #user-menu__options:popover-open) i {
+    rotate: 180deg;
+}
+
+#user-menu__options {
+    opacity: 0;
+    margin-top: 0;
+    position-anchor: --user-menu__dropdown;
+    position-area: bottom;
+    border: 0;
+    padding: 0;
+    background-color: var(--brand__secondary);
+    border-radius: var(--border-radius__medium);
+    transition:
+        margin-top var(--menu__options-transition) ease,
+        opacity var(--menu__options-transition) ease,
+        padding var(--menu__options-transition) ease,
+        display var(--menu__options-transition) allow-discrete,
+        overlay var(--menu__options-transition) allow-discrete;
+}
+
+#user-menu__options:popover-open {
+    margin-top: 10px;
+    opacity: 1;
+    padding: var(--padding__medium);
+}
+
+@starting-style {
+    #user-menu__options:popover-open {
+        margin-top: 0;
+        opacity: 0;
+        padding: 0;
+    }
+}
+
+#user-menu__options div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap__medium);
+}
+
+#user-menu__options li a,
+#user-menu__options li a i {
+    color: var(--text__muted);
+    border-radius: var(--border-radius__small);
+    transition:
+        background-color var(--smooth-transition__time) ease,
+        color var(--smooth-transition__time) ease;
+}
+
+#user-menu__options li a:hover,
+#user-menu__options li a:focus-visible,
+#user-menu__options li a:hover i,
+#user-menu__options li a:focus-visible i {
+    background-color: var(--brand__secondary-hover);
+    color: var(--text__light);
+}
+
+#user-menu__options:last-child form button,
+#user-menu__options:last-child form button i {
+    font-size: 1em;
+    font-weight: bold;
+    color: var(--text__muted);
+    border-radius: var(--border-radius__small);
+    transition:
+        background-color var(--smooth-transition__time) ease,
+        color var(--smooth-transition__time) ease;
+}
+
+#user-menu__options:last-child form:hover button,
+#user-menu__options:last-child form button:focus-visible,
+#user-menu__options:last-child form:hover button i,
+#user-menu__options:last-child form button:focus-visible i {
+    background-color: var(--brand__secondary-hover);
+    color: var(--color__red);
+    cursor: pointer;
+}
+
+/* Brand */
+
+.brand__main {
+    display: flex;
+    align-items: center;
+    gap: var(--gap__small);
+}
+
+.brand__logo {
+    width: 50px;
+}
+
+.brand__name {
+    display: flex;
+    flex-direction: column;
+    color: var(--text__light);
+    font-weight: bold;
+}
+
+.brand__name span {
+    color: var(--brand__main);
+    font-weight: bold;
+}
+
+/* Side Navegation */
+
+/* Main */
+
+/* Hero Section */
+
+/* Footer */
+
+footer {
+    background-color: var(--brand__secondary);
+    display: flex;
+    flex-direction: column;
+    padding: var(--padding__medium);
+}
+
+.footer__header {
+    display: grid;
+    width: 100%;
+    gap: 1.5rem;
+    grid-template-columns: 2fr repeat(3, 1fr) 2fr;
+}
+
+#brand__footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap__small);
+    border-right: 1px solid var(--border__color);
+    padding: var(--padding__medium);
+}
+
+.footer__header nav h2,
+.footer__header form h2 {
+    color: var(--text__light);
+    font-size: medium;
+    font-weight: bold;
+}
+
+.social-links__footer a i {
+    color: var(--text__muted);
+    font-size: large;
+    border-radius: 100%;
+    padding: var(--padding__small);
+    aspect-ratio: 1/1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition:
+        background-color var(--smooth-transition__time) ease,
+        color var(--smooth-transition__time) ease;
+}
+
+.social-links__footer a:hover i,
+.social-links__footer a:focus-visible i {
+    background-color: var(--brand__secondary-hover);
+    color: var(--text__light);
+}
+
+.footer__footer {
+    width: 100%;
+    display: flex;
+    gap: var(--gap__medium);
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.footer__footer nav ul {
+    display: flex;
+    gap: var(--gap__medium);
+}
+
+.footer__footer nav ul li a,
+.footer__footer p,
+#brand__description,
+.footer__header nav a,
+.footer__header form p,
+.footer__footer nav a {
+    color: var(--text__muted);
+    font-size: small;
+}
+
+.footer__header nav a,
+.footer__footer nav a {
+    border-radius: var(--border-radius__small);
+    transition:
+        background-color var(--smooth-transition__time) ease,
+        color var(--smooth-transition__time) ease;
+}
+
+.footer__header nav a:hover,
+.footer__header nav a:focus-visible,
+.footer__footer nav a:hover,
+.footer__footer nav a:focus-visible {
+    background-color: var(--brand__secondary-hover);
+    color: var(--text__light);
+}
+
+.social-links__footer {
+    display: flex;
+    gap: var(--gap__medium);
+    font-size: large;
+}
+
+.footer__pages {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap__small);
+    padding: var(--padding__medium);
+}
+
+#footer__newsletter {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap__small);
+    border-left: 1px solid var(--border__color);
+    padding: var(--padding__medium);
+}
+
+#newsletter__input {
+    display: flex;
+}
+
+#newsletter__submit {
+    border-radius: 0 var(--border-radius__medium) var(--border-radius__medium) 0;
+    border: 1px solid var(--border__color);
+    border-left: 0;
+    width: 1fr;
+    height: fit-content;
+}
+
+#newsletter__email-input {
+    border-radius: var(--border-radius__medium) 0 0 var(--border-radius__medium);
+    width: 75%;
+    height: fit-content;
+}
+
+/* Tablet: quebra em 3 colunas (as pontas maiores ocupam a largura toda ou se ajustam) */
+@media (max-width: 1024px) {
+    header {
+        flex-direction: column;
+    }
+
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    .footer__header {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    #user-menu__options {
+        position-anchor: --user-menu__main;
+    }
+
+    #brand__footer {
+        border-right: 0;
+    }
+
+    #footer__newsletter {
+        border-left: 0;
+        align-items: center;
+    }
+
+    #newsletter__input {
+        flex-wrap: nowrap;
+    }
+
+    /* Faz o primeiro e o último item (antigos 2fr) ocuparem a linha inteira */
+    .footer__header> :first-child,
+    .footer__header> :last-child {
+        grid-column: 1 / -1;
+    }
+
+    .social-links__footer {
+        justify-content: center;
+    }
+}
+
+/* Mobile: 1 coluna empilhada */
+@media (max-width: 600px) {
+    .footer__header {
+        grid-template-columns: 1fr;
+    }
+
+    .footer__pages {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer__footer {
+        justify-content: center;
+    }
 }

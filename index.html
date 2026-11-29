@@ -4,8 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevMastery</title>
+    <title>DevMastery EDU</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="images/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
@@ -14,14 +15,14 @@
 </head>
 
 <body>
-    <header class="flex">
-        <div class="flex-2 gap-logo">
-            <img class="enterprise-icon" src="images/logo.png">
-            <p class="white-color weight-450 big-font">DevMastery<br><b class="purple-color weight-450">EDU</b></p>
-        </div>
+    <header>
+        <a href="index.html" class="brand__main">
+            <img class="brand__logo" src="images/logo.png">
+            <p class="brand__name">DevMastery<span>EDU</span></p>
+        </a>
 
         <nav>
-            <ul class="flex flex-gap">
+            <ul class="nav-ul__header">
                 <li>
                     <a href="">
                         <i class="fa-solid fa-clipboard-list"></i>
@@ -66,456 +67,496 @@
             </ul>
         </nav>
 
-        <div class="flex flex-gap">
-            <img to="profile-options" class="profile-picture" src="images/perfil.jpg">
-            <details>
-                <summary class="white-color" id="profile-options"></summary>
-            </details>
+        <div id="user-menu__main">
+            <button id="user-menu__dropdown" popovertarget="user-menu__options">
+                <img id="user-menu__icon" src="images/perfil.jpg">
+                <i class="fa-solid fa-angle-down"></i>
+            </button>
+
+            <ul id="user-menu__options" popover>
+                <div>
+                    <li>
+                        <a class="user-menu__option" href=""><i class="fa-solid fa-user-pen"></i> Editar Perfil</a>
+                    </li>
+                    <li>
+                        <a class="user-menu__option" href=""><i class="fa-solid fa-gear"></i> Configurações</a>
+                    </li>
+                    <li>
+                        <a class="user-menu__option" href=""><i class="fa-solid fa-moon"></i> Acessibilidade</a>
+                    </li>
+                    <li>
+                        <form method="POST" action="">
+                            <button class="user-menu__option" type="submit"><i class="fa-solid fa-power-off"> </i>
+                                Sair</button>
+                        </form>
+                    </li>
+                </div>
+            </ul>
         </div>
     </header>
 
     <main>
-        <div class="hero-section flex">
-            <div class="hero-left">
-                <h1 class="white-color hero-text">
-                    <b class="hero-text-fluxo bolder">O Fluxo do</b>
-                    <br>
-                    <b class="hero-text-desenvolvimento bolder">Desenvolvimento</b>
-                    <br>
-                    <b class="hero-text-moderno bolder">Moderno</b>
-                </h1>
+        <aside>
+            <h2>NAVEGAÇÃO</h2>
+            <nav>
+                <ul>
+                    <li>
+                        <a href="#scrum">
+                            <i class="fa-solid fa-house"></i>
+                            Scrum
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#extremeprogramming">
+                            <i class="fa-solid fa-code"></i>
+                            Extreme Programming
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#bdd">
+                            <i class="fa-solid fa-comments"></i>
+                            BDD
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#tdd">
+                            <i class="fa-solid fa-flask"></i>
+                            TDD
+                        </a>
+                    </li>
+                </ul>
+            </nav>
 
-                <img class="computer" src="images/computador.png">
+            <h2>AÇÃO</h2>
+            <a class="btn" href="">
+                <i class="fa-solid fa-circle-question"></i>
+                Começar Quiz
+            </a>
+        </aside>
+
+        <div id="main__page">
+            <div>
+                <span>1</span>
+                <section id="scrum">
+                    <h2>1. Planejamento Ágil (Scrum)</h2>
+                    <p>
+                        O Scrum é um framework ágil para gerenciar projetos complexos, focando em entregas
+                        incrementais
+                        e colaboração contínua. Ele se baseia em ciclos curtos (Sprints) que permitem adaptação
+                        rápida
+                        às
+                        mudanças e maior transpência para todos.
+                    </p>
+
+                    <div>
+                        <section>
+                            <i class="fa-solid fa-rectangle-list"></i>
+                            <div>
+                                <h3>Product Backlog</h3>
+                                <p>
+                                    Lista priorizada de
+                                    funcionalidades e
+                                    requisitos do produto.
+                                </p>
+                            </div>
+                        </section>
+
+                        <section>
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                            <div>
+                                <h3>Sprint</h3>
+                                <p>
+                                    Iterações de tempo fixo
+                                    (geralmente 2-4 semanas).
+                                </p>
+                            </div>
+                        </section>
+
+                        <section>
+                            <i class="fa-solid fa-user-group"></i>
+                            <div>
+                                <h3>Daily Scrum</h3>
+                                <p>
+                                    Reunião diária de 15 min para
+                                    sincronizar o time.
+                                </p>
+                            </div>
+                        </section>
+                    </div>
+                </section>
             </div>
 
-            <div class="flex-2 vertical-flex flex-gap">
-                <section class="hero-section-sections flex-2">
-                    <img class="section-icon" src="images/layers.png">
-                    <div class="flex-2 flex-gap">
-                        <h2 class="white-color section-header bold">Dominando Z-index</h2>
-                        <p class="white-color tinier-font">
+            <div>
+                <span>2</span>
+                <section id="extremeprogramming">
+                    <div>
+                        <div>
+                            <h2>2. Engenharia Extrema (XP)</h2>
+                            <p>
+                                A Extreme Programming (XP) é uma abordagem ágil que visa melhorar a qualidade do
+                                software e
+                                a capacidade de resposta a mudanças. Baseia-se em valores como comunicação,
+                                simplicidade,
+                                feedback e coragem para criar software de alta qualidade.
+                            </p>
+                        </div>
+                        <img src="images/xp.jpeg">
+                    </div>
+                    <ul>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Programação em Par
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Testes Automatizados
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Integração Contínua
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Programação em Par
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Refatoração
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Simplicidade
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Feedback Contínuo
+                        </li>
+                    </ul>
+                </section>
+            </div>
+
+            <div>
+                <span>3</span>
+                <section id="bdd">
+                    <h2>3. Behavior-Driven Development (BDD)</h2>
+                    <p>
+                        BDD é uma prática que alinha o desenvolvimento de software com as necessidades do negócio.
+                        usando uma linguagem ubíqua. Testes são escritos em linguagem natural, facilitando a
+                        comunicação
+                        entre desenvolvedores e stakeholders.
+                    </p>
+                    <div>
+                        <p><b>Dado</b> que o usuário esta autenticado</p>
+                        <p><b>Quando</b> ele acessa o painel principal</p>
+                        <p><b>Então</b> ele deve ver o resumo das suas atividades</p>
+                    </div>
+                </section>
+            </div>
+
+            <div>
+                <span>4</span>
+                <section id="tdd">
+                    <h2>4. Test-Driven Development (TDD)</h2>
+                    <p>
+                        TDD é uma abordagem onde os testes são escritos antes do código de produção.
+                        O ciclo Red-Green-Refactor garante código funcional, seguro e de qualidade.
+                    </p>
+                    <div>
+                        <section>
+                            <h3>Red</h3>
+                            <p>Escreva um teste que falha.</p>
+                        </section>
+                        <i class="fa-solid fa-arrow-right-long"></i>
+                        <section>
+                            <h3>Green</h3>
+                            <p>Escreva o código mínimo para passar no teste.</p>
+                        </section>
+                        <i class="fa-solid fa-arrow-right-long"></i>
+                        <section>
+                            <h3>Refactor</h3>
+                            <p>Melhore o código mantendo os testes passando.</p>
+                        </section>
+                    </div>
+                </section>
+            </div>
+
+            <div>
+                <span>5</span>
+                <section>
+                    <h2>5. Métricas e Benefícios da Adoção</h2>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Métrica</th>
+                                <th>Sem Metodologias</th>
+                                <th>Com Metodologias</th>
+                                <th>Melhoria</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Taxa de Entrega</td>
+                                <td>45%</td>
+                                <td>92%</td>
+                                <td>104%</td>
+                            </tr>
+                            <tr>
+                                <td>Defeitos em Produção</td>
+                                <td>28%</td>
+                                <td>5%</td>
+                                <td>82%</td>
+                            </tr>
+                            <tr>
+                                <td>Satisfação do Cliente</td>
+                                <td>65%</td>
+                                <td>96%</td>
+                                <td>48%</td>
+                            </tr>
+                            <tr>
+                                <td>Tempo de Resposta</td>
+                                <td>14 dias</td>
+                                <td>3 dias</td>
+                                <td>79%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </div>
+
+            <div>
+                <span>6</span>
+                <section>
+                    <h2>6. Dúvidas Frequentes</h2>
+                    <details>
+                        <summary>Qual a diferença entre Scrum e XP?</summary>
+                    </details>
+                    <details>
+                        <summary>Posso usar BDD sem TDD?</summary>
+                    </details>
+                    <details>
+                        <summary>Por que TDD melhora a qualidade?</summary>
+                    </details>
+                    <details>
+                        <summary>Essas metodologias funcionam juntas?</summary>
+                    </details>
+                    <details>
+                        <summary>Por onde começar?</summary>
+                    </details>
+                    <img src="images/laptop.jpeg">
+                </section>
+            </div>
+
+            <div>
+                <span>7</span>
+                <section>
+                    <h2>7. Fale Conosco</h2>
+
+                    <div>
+                        <i class="fa-solid fa-envelope"></i>
+                        <h3>Tem alguma dúvida ou sugestão</h3>
+                        <p>
+                            Nossa equipe está pronta
+                            para ajudar você a evoluir
+                            na sua jornada de aprendizado.
+                        </p>
+                    </div>
+
+                    <form method="POST" action="">
+                        <input type="text" placeholder="Nome Completo">
+                        <input type="email" placeholder="E-mail Profissional">
+
+                        <label for="navegador">Escolha ou digite um navegador:</label>
+                        <input type="text" placeholder="Assunto" list="list-template">
+                        <input type="text" list="list-template">
+
+                        <datalist id="list-template">
+                            <option value="1">
+                            <option value="2">
+                        </datalist>
+
+                        <input type="text" placeholder="Mensagem">
+
+                        <label>
+                            <input name="nivelprofissional" type="radio">
+                            Iniciante
+                        </label>
+
+                        <label>
+                            <input name="nivelprofissional" type="radio">
+                            Intermediário
+                        </label>
+
+                        <label>
+                            <input name="nivelprofissional" type="radio">
+                            Avançado
+                        </label>
+
+                        <label>
+                            <input type="checkbox">
+                            Quero receber e-mails
+                        </label>
+
+                        <button class="btn" type="submit">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Enviar Mensagem
+                        </button>
+                    </form>
+                </section>
+            </div>
+
+            <div>
+                <section>
+                    <div>
+                        <h2>Comece seu Desafio!</h2>
+                        <p>
+                            Teste seus conhecimentos sobre as metodologias modernas
+                            e veja como está na sua compreensão sobre o assunto.
+                        </p>
+                    </div>
+
+                    <a class="btn" href="">
+                        <i class="fa-solid fa-circle-question"></i>
+                        Começar Quiz
+                    </a>
+
+                    <article>
+                        <img src="images/livro.jpeg">
+                        <h3>Aprenda na pŕatica</h3>
+                        <p>
+                            Domine as Metodologias
+                            modernas de Desenvolvimento
+                            de software com exemplos
+                            reais e exercícios práticos.
+                        </p>
+                    </article>
+                </section>
+            </div>
+        </div>
+        <section id="hero__section">
+            <div>
+                <h1>
+                    <b>O Fluxo do</b>
+                    <b>Desenvolvimento</b>
+                    <b>Moderno</b>
+                </h1>
+
+                <img src="images/computador.png">
+            </div>
+
+            <section>
+                <article>
+                    <img src="images/layers.png">
+                    <div>
+                        <h2>Dominando Z-index</h2>
+                        <p>
                             Aprenda o poder do
                             posicionamento e
                             empilhamento de elementos.
                         </p>
                     </div>
-                </section>
+                </article>
 
-                <section class="hero-section-sections flex-2">
-                    <img class="section-icon" src="images/3d.png">
-                    <div class="flex-2 flex-gap">
-                        <h2 class="white-color section-header bold">Camada Inferior</h2>
-                        <p class="white-color tinier-font">
+                <article>
+                    <img src="images/3d.png">
+                    <div>
+                        <h2>Camada Inferior</h2>
+                        <p>
                             Esta camada está na
                             camada mais baixa
                             (z-index: 0).
                         </p>
                     </div>
-                </section>
-            </div>
-        </div>
-
-        <div class="page-layout flex-2">
-            <aside class="flex-2">
-                <h2 class="grey-color">NAVEGAÇÃO</h2>
-                <nav class="flex-2 vertical-flex">
-                    <a class="purple-color" href="#scrum">
-                        <i class="fa-solid fa-house"></i>
-                        Scrum
-                    </a>
-                    <a class="black-color" href="#extremeprogramming">
-                        <i class="fa-solid fa-code"></i>
-                        Extreme Programming
-                    </a>
-                    <a class="black-color" href="#bdd">
-                        <i class="fa-solid fa-comments"></i>
-                        BDD
-                    </a>
-                    <a class="black-color" href="#tdd">
-                        <i class="fa-solid fa-flask"></i>
-                        TDD
-                    </a>
-                </nav>
-
-                <h2 class="grey-color">AÇÃO</h2>
-                <a class="btn" href="">
-                    <i class="fa-solid fa-circle-question"></i>
-                    Começar Quiz
-                </a>
-
-                <section>
-                    <img class="book-image" src="images/livro.jpeg">
-                    <h3 class="bold">Aprenda na pŕatica</h3>
-                    <p>
-                        Domine as Metodologias
-                        modernas de Desenvolvimento
-                        de software com exemplos
-                        reais e exercícios práticos.
-                    </p>
-                </section>
-            </aside>
-
-            <div class="main-content">
-                <div class="ball-line">
-                    <span class="ball ball-blue">1</span>
-                    <section class="regular-section" id="scrum">
-                        <h2 class="bold">1. Planejamento Ágil (Scrum)</h2>
-                        <p>
-                            O Scrum é um framework ágil para gerenciar projetos complexos, focando em entregas
-                            incrementais
-                            e colaboração contínua. Ele se baseia em ciclos curtos (Sprints) que permitem adaptação
-                            rápida
-                            às
-                            mudanças e maior transpência para todos.
-                        </p>
-
-                        <div class="flex-gap idk">
-                            <section class="regular-section row-section">
-                                <i class="fa-solid fa-rectangle-list blue-color"></i>
-                                <div>
-                                    <h3 class="bold">Product Backlog</h3>
-                                    <p>
-                                        Lista priorizada de
-                                        funcionalidades e
-                                        requisitos do produto.
-                                    </p>
-                                </div>
-                            </section>
-
-                            <section class="regular-section row-section">
-                                <i class="fa-solid fa-arrows-rotate blue-color"></i>
-                                <div>
-                                    <h3 class="bold">Sprint</h3>
-                                    <p>
-                                        Iterações de tempo fixo
-                                        (geralmente 2-4 semanas).
-                                    </p>
-                                </div>
-                            </section>
-
-                            <section class="regular-section row-section">
-                                <i class="fa-solid fa-user-group blue-color"></i>
-                                <div>
-                                    <h3 class="bold">Daily Scrum</h3>
-                                    <p>
-                                        Reunião diária de 15 min para
-                                        sincronizar o time.
-                                    </p>
-                                </div>
-                            </section>
-                        </div>
-                    </section>
-                </div>
-
-                <div class="ball-line">
-                    <span class="ball ball-green">2</span>
-                    <section class="regular-section" id="extremeprogramming">
-                        <div class="idk">
-                            <div>
-                                <h2 class="bold">2. Engenharia Extrema (XP)</h2>
-                                <p>
-                                    A Extreme Programming (XP) é uma abordagem ágil que visa melhorar a qualidade do
-                                    software e
-                                    a capacidade de resposta a mudanças. Baseia-se em valores como comunicação,
-                                    simplicidade,
-                                    feedback e coragem para criar software de alta qualidade.
-                                </p>
-                            </div>
-                            <img class="xp-image" src="images/xp.jpeg">
-                        </div>
-                        <ul class="xp-list">
-                            <li>
-                                <i class="fa-solid fa-circle-check green-color"></i>
-                                Programação em Par
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-circle-check green-color"></i>
-                                Testes Automatizados
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-circle-check green-color"></i>
-                                Integração Contínua
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-circle-check green-color"></i>
-                                Programação em Par
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-circle-check green-color"></i>
-                                Refatoração
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-circle-check green-color"></i>
-                                Simplicidade
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-circle-check green-color"></i>
-                                Feedback Contínuo
-                            </li>
-                        </ul>
-                    </section>
-                </div>
-
-                <div class="ball-line">
-                    <span class="ball ball-yellow">3</span>
-                    <section class="regular-section" id="bdd">
-                        <h2 class="bold">3. Behavior-Driven Development (BDD)</h2>
-                        <p>
-                            BDD é uma prática que alinha o desenvolvimento de software com as necessidades do negócio.
-                            usando uma linguagem ubíqua. Testes são escritos em linguagem natural, facilitando a
-                            comunicação
-                            entre desenvolvedores e stakeholders.
-                        </p>
-                        <div>
-                            <p><b class="red-color">Dado</b> que o usuário esta autenticado</p>
-                            <p><b class="red-color">Quando</b> ele acessa o painel principal</p>
-                            <p><b class="red-color">Então</b> ele deve ver o resumo das suas atividades</p>
-                        </div>
-                    </section>
-                </div>
-
-                <div class="ball-line">
-                    <span class="ball ball-red">4</span>
-                    <section class="regular-section" id="tdd">
-                        <h2 class="bold">4. Test-Driven Development (TDD)</h2>
-                        <p>
-                            TDD é uma abordagem onde os testes são escritos antes do código de produção.
-                            O ciclo Red-Green-Refactor garante código funcional, seguro e de qualidade.
-                        </p>
-                        <div class="idk flex-gap">
-                            <section>
-                                <h3 class="red-color">Red</h3>
-                                <p>Escreva um teste que falha.</p>
-                            </section>
-                            <i class="fa-solid fa-arrow-right-long"></i>
-                            <section>
-                                <h3 class="green-color">Green</h3>
-                                <p>Escreva o código mínimo para passar no teste.</p>
-                            </section>
-                            <i class="fa-solid fa-arrow-right-long"></i>
-                            <section>
-                                <h3 class="purple-color">Refactor</h3>
-                                <p>Melhore o código mantendo os testes passando.</p>
-                            </section>
-                        </div>
-                    </section>
-                </div>
-
-                <div class="ball-line">
-                    <span class="ball ball-purple">5</span>
-                    <section class="regular-section">
-                        <h2 class="bold">5. Métricas e Benefícios da Adoção</h2>
-
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Métrica</th>
-                                    <th>Sem Metodologias</th>
-                                    <th>Com Metodologias</th>
-                                    <th>Melhoria</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Taxa de Entrega</td>
-                                    <td>45%</td>
-                                    <td>92%</td>
-                                    <td class="green-color">104%</td>
-                                </tr>
-                                <tr>
-                                    <td>Defeitos em Produção</td>
-                                    <td>28%</td>
-                                    <td>5%</td>
-                                    <td class="green-color">82%</td>
-                                </tr>
-                                <tr>
-                                    <td>Satisfação do Cliente</td>
-                                    <td>65%</td>
-                                    <td>96%</td>
-                                    <td class="green-color">48%</td>
-                                </tr>
-                                <tr>
-                                    <td>Tempo de Resposta</td>
-                                    <td>14 dias</td>
-                                    <td>3 dias</td>
-                                    <td class="green-color">79%</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </section>
-                </div>
-
-                <div class="ball-line">
-                    <span class="ball ball-teal">6</span>
-                    <section class="regular-section">
-                        <h2 class="bold">6. Dúvidas Frequentes</h2>
-                        <details>
-                            <summary>Qual a diferença entre Scrum e XP?</summary>
-                        </details>
-                        <details>
-                            <summary>Posso usar BDD sem TDD?</summary>
-                        </details>
-                        <details>
-                            <summary>Por que TDD melhora a qualidade?</summary>
-                        </details>
-                        <details>
-                            <summary>Essas metodologias funcionam juntas?</summary>
-                        </details>
-                        <details>
-                            <summary>Por onde começar?</summary>
-                        </details>
-                        <img class="laptop-image" src="images/laptop.jpeg">
-                    </section>
-                </div>
-
-                <div class="ball-line ball-line-last">
-                    <span class="ball ball-blue">7</span>
-                    <section class="regular-section">
-                        <h2 class="bold">7. Fale Conosco</h2>
-
-                        <div>
-                            <i class="fa-solid fa-envelope purple-color"></i>
-                            <h3 class="bold">Tem alguma dúvida ou sugestão</h3>
-                            <p>
-                                Nossa equipe está pronta
-                                para ajudar você a evoluir
-                                na sua jornada de aprendizado.
-                            </p>
-                        </div>
-
-                        <form>
-                            <input type="text" placeholder="Nome Completo">
-                            <input type="email" placeholder="E-mail Profissional">
-
-                            <label for="navegador">Escolha ou digite um navegador:</label>
-                            <input type="text" placeholder="Assunto" list="list-template">
-                            <input type="text" list="list-template">
-
-                            <datalist id="list-template">
-                                <option value="1">
-                                <option value="2">
-                            </datalist>
-
-                            <input type="text" placeholder="Mensagem">
-
-                            <label>
-                                <input name="nivelprofissional" type="radio">
-                                Iniciante
-                            </label>
-
-                            <label>
-                                <input name="nivelprofissional" type="radio">
-                                Intermediário
-                            </label>
-
-                            <label>
-                                <input name="nivelprofissional" type="radio">
-                                Avançado
-                            </label>
-
-                            <label>
-                                <input type="checkbox">
-                                Quero receber e-mails
-                            </label>
-
-                            <button class="btn" type="submit">
-                                <i class="fa-solid fa-paper-plane"></i>
-                                Enviar Mensagem
-                            </button>
-                        </form>
-                    </section>
-                </div>
-
-                <div class="ball-line ball-line-last">
-                    <section class="regular-section row-section">
-                        <div>
-                            <h2 class="bold">Comece seu Desafio!</h2>
-                            <p>
-                                Teste seus conhecimentos sobre as metodologias modernas
-                                e veja como está na sua compreensão sobre o assunto.
-                            </p>
-                        </div>
-
-                        <a class="btn" href="">
-                            <i class="fa-solid fa-circle-question"></i>
-                            Começar Quiz
-                        </a>
-                    </section>
-                </div>
-            </div>
-        </div>
+                </article>
+            </section>
+        </section>
     </main>
 
     <footer>
-        <div class="idk">
-            <div class="flex-2 vertical-flex">
-                <div class="flex-2 gap-logo">
-                    <img class="enterprise-icon" src="images/logo.png">
-                    <p class="white-color weight-450 big-font">DevMastery<br><b class="purple-color weight-450">EDU</b>
-                    </p>
-                </div>
+        <div class="footer__header">
+            <div id="brand__footer">
+                <a href="index.html" class="brand__main">
+                    <img class="brand__logo" src="images/logo.png">
+                    <p class="brand__name">DevMastery<span>EDU</span></p>
+                </a>
 
-                <p class="white-color">
-                    Plataforma educacional para desenvolvedores
-                    que querem dominar as metodologias modernas
-                    de desenvolvimento de software.
+                <p id="brand__description">
+                    Plataforma educacional para desenvolvedores que querem dominar as metodologias modernas de
+                    desenvolvimento de software.
                 </p>
 
                 <nav>
-                    <a href=""><i class="fa-brands fa-github"></i></a>
-                    <a href=""><i class="fa-brands fa-linkedin"></i></a>
-                    <a href=""><i class="fa-brands fa-discord"></i></a>
-                    <a href=""><i class="fa-brands fa-youtube"></i></a>
+                    <ul class="social-links__footer">
+                        <li>
+                            <a href=""><i class="fa-brands fa-github"></i></a>
+                        </li>
+                        <li>
+                            <a href=""><i class="fa-brands fa-linkedin"></i></a>
+                        </li>
+                        <li>
+                            <a href=""><i class="fa-brands fa-discord"></i></a>
+                        </li>
+                        <li>
+                            <a href=""><i class="fa-brands fa-youtube"></i></a>
+                        </li>
+                    </ul>
                 </nav>
             </div>
 
-            <div class="flex">
-                <nav class="flex-2 vertical-flex">
-                    <h2 class="white-color">Estudantes</h2>
-                    <a href="">Cursos</a>
-                    <a href="">Certificações</a>
-                    <a href="">Portal do Aluno</a>
-                    <a href="">Trilhas de Aprendizado</a>
-                </nav>
+            <nav class="footer__pages">
+                <h2>Estudantes</h2>
+                <ul>
+                    <li><a href="">Cursos</a></li>
+                    <li><a href="">Certificações</a></li>
+                    <li><a href="">Portal do Aluno</a></li>
+                    <li><a href="">Trilhas de Aprendizado</a></li>
+                </ul>
+            </nav>
 
-                <nav class="flex-2 vertical-flex">
-                    <h2 class="white-color">Recursos</h2>
-                    <a href="">Documentação</a>
-                    <a href="">Guias</a>
-                    <a href="">Blog</a>
-                    <a href="">Tutoriais</a>
-                </nav>
+            <nav class="footer__pages">
+                <h2>Recursos</h2>
+                <ul>
+                    <li><a href="">Documentação</a></li>
+                    <li><a href="">Guias</a></li>
+                    <li><a href="">Blog</a></li>
+                    <li><a href="">Tutoriais</a></li>
+                </ul>
+            </nav>
 
-                <nav class="flex-2 vertical-flex">
-                    <h2 class="white-color">Comunidade</h2>
-                    <a href="">Fórum</a>
-                    <a href="">Discord</a>
-                    <a href="">Eventos</a>
-                    <a href="">Contribua</a>
-                </nav>
+            <nav class="footer__pages">
+                <h2>Comunidade</h2>
+                <ul>
+                    <li><a href="">Fórum</a></li>
+                    <li><a href="">Discord</a></li>
+                    <li><a href="">Eventos</a></li>
+                    <li><a href="">Contribua</a></li>
+                </ul>
+            </nav>
 
-                <form>
-                    <h2 class="white-color">Newsletter</h2>
-                    <p class="white-color">
-                        Receba conteúdos e novidades
-                        exclusivas toda semana.
-                    </p>
-                    <div class="flex-2">
-                        <input class="dark-input" placeholder="Seu melhor e-mail" type="email">
-                        <button class="btn connected-submit" type="submit"><i
-                                class="fa-solid fa-paper-plane"></i></button>
-                    </div>
-                </form>
-            </div>
+            <form id="footer__newsletter" method="POST" action="">
+                <h2>Newsletter</h2>
+                <p>
+                    Receba conteúdos e novidades
+                    exclusivas toda semana.
+                </p>
+                <div id="newsletter__input">
+                    <input id="newsletter__email-input" name="email" maxlength="100" placeholder="Seu melhor e-mail"
+                        type="email">
+                    <button class="btn" id="newsletter__submit" type="submit"><i
+                            class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </form>
         </div>
 
-        <div class="flex">
-            <p class="white-color">&copy; 2026 DevMastery EDU. Todos os direitos reservados.</p>
+        <div class="footer__footer">
+            <p>&copy; 2026 DevMastery EDU. Todos os direitos reservados.</p>
 
-            <div>
-                <a href="">Política de Privacidade</a>
-                <a href="">Termos de Uso</a>
-            </div>
+            <nav>
+                <ul>
+                    <li><a href="">Política de Privacidade</a></li>
+                    <li><a href="">Termos de Uso</a></li>
+                </ul>
+            </nav>
         </div>
     </footer>
 </body>
