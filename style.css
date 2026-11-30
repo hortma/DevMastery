@@ -3,11 +3,16 @@
 :root {
     --brand__main: #3926e1;
     --brand__main-hover: #4b3be0;
+    --brand__main-active: rgba(57, 38, 225, .1);
+
     --brand__secondary: #000A24;
     --brand__secondary-hover: #1e2a47;
 
+    --page__hover: rgba(0, 0, 0, .08);
+
     --border__color: rgba(255, 255, 255, .1);
 
+    --input-border__color: rgba(0, 0, 0, .1);
     --input__bg: #16203C;
 
     --text__main: #1E293B;
@@ -42,25 +47,22 @@
 * {
     padding: 0;
     margin: 0;
-    box-sizing: content-box;
+    box-sizing: border-box;
     font-family: "Roboto", sans-serif;
     color: var(--text__main);
     flex-wrap: wrap;
-    outline: none;
+    outline: 0 solid #3795ff;
+    border-radius: var(--border-radius__small);
 }
 
 *:focus-visible {
-    outline: 2px solid #3795ff;
-    border-radius: var(--border-radius__small);
+    outline-width: 2px;
 }
 
 html {
     max-width: 100%;
     overflow-x: clip;
-}
-
-body {
-    width: 100%;
+    scroll-behavior: smooth;
 }
 
 a {
@@ -71,21 +73,25 @@ ul {
     list-style-type: none;
 }
 
-input {
-    background-color: var(--input__bg);
-    border: 1px solid var(--border__color);
+input,
+textarea {
+    background-color: var(--text__light);
+    border: 1px solid var(--input-border__color);
     border-radius: var(--border-radius__small);
     padding: var(--padding__medium);
-    color: var(--text__light);
+    color: var(--text__main);
+    resize: none;
     transition:
         border .1s ease;
 }
 
-input::placeholder {
+input::placeholder,
+textarea::placeholder {
     color: var(--text__sub-text);
 }
 
-input:focus {
+input:focus,
+textarea:focus {
     border: 1px solid var(--brand__main-hover);
 }
 
@@ -111,8 +117,9 @@ input:focus {
 }
 
 main {
+    border-radius: 0;
     display: grid;
-    grid-template-columns: minmax(0, 200px) minmax(0, 1fr) minmax(0, 300px);
+    grid-template-columns: 250px minmax(0, 1fr) 300px;
 }
 
 /* Header */
@@ -127,6 +134,7 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: var(--padding__medium);
+    border-radius: 0;
 }
 
 .nav-ul__header {
@@ -150,7 +158,8 @@ header {
 .nav-ul__header li a i,
 .nav-ul__header li a span {
     color: var(--text__muted);
-    transition: color var(--smooth-transition__time) ease;
+    transition:
+        color var(--smooth-transition__time) ease;
 }
 
 .nav-ul__header li a:hover i,
@@ -180,7 +189,7 @@ header {
 #user-menu__icon {
     width: 50px;
     aspect-ratio: 1/1;
-    object-fit: contain;
+    object-fit: cover;
     border-radius: 100%;
     border: 1px solid var(--border__color)
 }
@@ -206,7 +215,7 @@ header {
     transition:
         color var(--smooth-transition__time) ease,
         background-color var(--smooth-transition__time) ease,
-        rotate var(--menu__options-transition) ease
+        rotate var(--menu__options-transition) ease;
 }
 
 #user-menu__dropdown:hover i,
@@ -221,7 +230,6 @@ header {
 
 #user-menu__options {
     opacity: 0;
-    margin-top: 0;
     position-anchor: --user-menu__dropdown;
     position-area: bottom;
     border: 0;
@@ -258,11 +266,13 @@ header {
 
 #user-menu__options li a,
 #user-menu__options li a i {
+    font-size: .5em;
     color: var(--text__muted);
     border-radius: var(--border-radius__small);
     transition:
         background-color var(--smooth-transition__time) ease,
-        color var(--smooth-transition__time) ease;
+        color var(--smooth-transition__time) ease,
+        font-size var(--smooth-transition__time) ease;
 }
 
 #user-menu__options li a:hover,
@@ -275,13 +285,13 @@ header {
 
 #user-menu__options:last-child form button,
 #user-menu__options:last-child form button i {
-    font-size: 1em;
-    font-weight: bold;
+    font-size: .5em;
     color: var(--text__muted);
     border-radius: var(--border-radius__small);
     transition:
         background-color var(--smooth-transition__time) ease,
-        color var(--smooth-transition__time) ease;
+        color var(--smooth-transition__time) ease,
+        font-size var(--smooth-transition__time) ease;
 }
 
 #user-menu__options:last-child form:hover button,
@@ -293,12 +303,20 @@ header {
     cursor: pointer;
 }
 
+#user-menu__options:popover-open li a,
+#user-menu__options:popover-open li a i,
+#user-menu__options:popover-open form button,
+#user-menu__options:popover-open form button i {
+    font-size: medium;
+}
+
 /* Brand */
 
 .brand__main {
     display: flex;
     align-items: center;
     gap: var(--gap__small);
+    width: fit-content;
 }
 
 .brand__logo {
@@ -319,9 +337,174 @@ header {
 
 /* Side Navegation */
 
+aside {
+    display: flex;
+    flex-direction: column;
+    padding: var(--padding__medium);
+    gap: var(--gap__medium);
+    border-radius: 0;
+    border-right: 1px solid var(--input-border__color);
+}
+
+aside h2 {
+    color: var(--text__sub-text);
+    font-size: small;
+    font-weight: normal;
+}
+
+aside section,
+aside nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap__medium);
+}
+
+aside nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+aside nav ul li a {
+    display: flex;
+    align-items: center;
+    gap: var(--gap__small);
+    width: 100%;
+    padding: var(--padding__small);
+    font-size: 0.9em;
+}
+
+aside nav ul li a,
+aside nav ul li a i {
+    transition:
+        color var(--smooth-transition__time) ease,
+        background-color var(--smooth-transition__time) ease;
+}
+
+aside nav ul li a:hover {
+    background: var(--page__hover);
+}
+
+main:has(#scrum:target) aside a[href="#scrum"] i,
+main:has(#extremeprogramming:target) aside a[href="#extremeprogramming"] i,
+main:has(#bdd:target) aside a[href="#bdd"] i,
+main:has(#tdd:target) aside a[href="#tdd"] i {
+    color: var(--brand__main);
+}
+
+main:has(#scrum:target) aside a[href="#scrum"],
+main:has(#extremeprogramming:target) aside a[href="#extremeprogramming"],
+main:has(#bdd:target) aside a[href="#bdd"],
+main:has(#tdd:target) aside a[href="#tdd"] {
+    color: var(--brand__main);
+    background: var(--brand__main-active);
+}
+
 /* Main */
 
 /* Hero Section */
+
+#hero__section {
+    background-image: url("/images/fundo.jpeg");
+    background-size: cover;
+    background-position: center;
+    gap: var(--gap__medium);
+    padding: var(--padding__medium);
+}
+
+#hero__banner {
+    position: relative;
+    display: grid;
+    place-items: center;
+    container-type: inline-size;
+    /* lets the text scale with the column */
+}
+
+/* put the h1 and the image in the same cell */
+#hero__banner>h1,
+#hero__banner>#computer__image {
+    grid-area: 1 / 1;
+}
+
+#computer__image {
+    width: 100%;
+    height: auto;
+    opacity: .6;
+    z-index: 1;
+}
+
+#hero__banner h1 {
+    z-index: 1;
+    /* keeps the text above the image */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    /* remove position, left and top */
+}
+
+#hero__banner h1 b {
+    color: var(--text__light);
+    font-size: 11cqw;
+    /* scales with the banner width */
+    line-height: 1.1;
+}
+
+#hero__header-text {
+    font-size: 7cqw;
+    color: var(--text__light);
+}
+
+#hero__middle-text {
+    font-size: 13cqw;
+    background: linear-gradient(45deg, var(--brand__main), var(--color__blue)) text;
+    color: transparent;
+}
+
+#hero__footer-text {
+    font-size: 11cqw;
+    background: linear-gradient(80deg, var(--text__light), var(--brand__main)) text;
+    color: transparent;
+}
+
+#hero__section section {
+    display: flex;
+    gap: var(--gap__medium);
+    padding: var(--padding__medium);
+    width: 100%;
+}
+
+#hero__section section article {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(0, 0, 0, .5);
+    border-radius: var(--border-radius__medium);
+    border: 1px solid rgba(64, 169, 255, 0.5);
+    display: flex;
+    gap: var(--gap__medium);
+    padding: var(--padding__medium);
+    width: 100%;
+    flex-wrap: nowrap;
+}
+
+#hero__section section article img {
+    object-fit: cover;
+    height: 50px;
+    width: 50px;
+}
+
+#hero__section section article div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--gap__small)
+}
+
+#hero__section section article div p,
+#hero__section section article div h2 {
+    color: var(--text__light);
+    font-size: medium;
+}
 
 /* Footer */
 
@@ -330,13 +513,14 @@ footer {
     display: flex;
     flex-direction: column;
     padding: var(--padding__medium);
+    border-radius: 0;
 }
 
 .footer__header {
     display: grid;
     width: 100%;
     gap: 1.5rem;
-    grid-template-columns: 2fr repeat(3, 1fr) 2fr;
+    grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)) minmax(0, 2fr);
 }
 
 #brand__footer {
@@ -354,33 +538,14 @@ footer {
     font-weight: bold;
 }
 
-.social-links__footer a i {
-    color: var(--text__muted);
-    font-size: large;
-    border-radius: 100%;
-    padding: var(--padding__small);
-    aspect-ratio: 1/1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition:
-        background-color var(--smooth-transition__time) ease,
-        color var(--smooth-transition__time) ease;
-}
-
-.social-links__footer a:hover i,
-.social-links__footer a:focus-visible i {
-    background-color: var(--brand__secondary-hover);
-    color: var(--text__light);
-}
-
 .footer__footer {
     width: 100%;
     display: flex;
     gap: var(--gap__medium);
     justify-content: space-between;
     align-items: center;
-    margin-top: 15px;
+    padding: var(--padding__medium);
+    border-top: 1px solid var(--border__color);
 }
 
 .footer__footer nav ul {
@@ -414,17 +579,45 @@ footer {
     color: var(--text__light);
 }
 
+.footer__pages {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap__small);
+    padding: var(--padding__medium);
+}
+
 .social-links__footer {
     display: flex;
     gap: var(--gap__medium);
     font-size: large;
 }
 
-.footer__pages {
+.social-links__footer li a {
     display: flex;
-    flex-direction: column;
-    gap: var(--gap__small);
-    padding: var(--padding__medium);
+    justify-content: center;
+    align-items: center;
+    border-radius: 100%;
+    aspect-ratio: 1/1;
+    transition:
+        background-color var(--smooth-transition__time) ease;
+}
+
+.social-links__footer li a i {
+    color: var(--text__muted);
+    font-size: large;
+    padding: var(--padding__small);
+    transition:
+        color var(--smooth-transition__time) ease;
+}
+
+.social-links__footer li a:hover,
+.social-links__footer li a:focus-visible {
+    background-color: var(--brand__secondary-hover);
+}
+
+.social-links__footer li a:hover i,
+.social-links__footer li a:focus-visible i {
+    color: var(--text__light);
 }
 
 #footer__newsletter {
@@ -451,6 +644,16 @@ footer {
     border-radius: var(--border-radius__medium) 0 0 var(--border-radius__medium);
     width: 75%;
     height: fit-content;
+
+    background-color: var(--input__bg);
+    border: 1px solid var(--border__color);
+    color: var(--text__light);
+    transition:
+        border .1s ease;
+}
+
+#newsletter__email-input:focus {
+    border: 1px solid var(--brand__main-hover);
 }
 
 /* Tablet: quebra em 3 colunas (as pontas maiores ocupam a largura toda ou se ajustam) */
@@ -460,11 +663,26 @@ footer {
     }
 
     main {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    aside,
+    aside nav,
+    aside nav ul,
+    aside nav ul li,
+    aside nav ul li a,
+    aside section {
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+    }
+
+    aside {
+        border-bottom: 1px solid var(--input-border__color);
     }
 
     .footer__header {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     #user-menu__options {
@@ -473,11 +691,13 @@ footer {
 
     #brand__footer {
         border-right: 0;
+        border-bottom: 1px solid var(--border__color);
     }
 
     #footer__newsletter {
         border-left: 0;
         align-items: center;
+        border-top: 1px solid var(--border__color);
     }
 
     #newsletter__input {
@@ -497,8 +717,9 @@ footer {
 
 /* Mobile: 1 coluna empilhada */
 @media (max-width: 600px) {
+
     .footer__header {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .footer__pages {
@@ -509,5 +730,9 @@ footer {
 
     .footer__footer {
         justify-content: center;
+    }
+
+    .arrow__icon {
+        rotate: 90deg;
     }
 }
