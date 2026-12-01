@@ -800,14 +800,13 @@ textarea:focus {
     margin-bottom: var(--space__sm);
 }
 
-.contact__icon {
+.contact__info .contact__icon {
     flex-shrink: 0;
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    min-width: 56px;
+    width: 56px;
     height: 56px;
-    aspect-ratio: 1 / 1;
     border-radius: 50%;
     font-size: x-large;
     background-color: var(--surface__tint);
