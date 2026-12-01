@@ -96,7 +96,44 @@
     </header>
 
     <main>
-        <aside>
+        <section id="hero__section">
+            <div id="hero__banner">
+                <h1 id="hero__header-text">
+                    O Fluxo do
+                    <span id="hero__middle-text">Desenvolvimento</span>
+                    <span id="hero__footer-text">Moderno</span>
+                </h1>
+                <img id="computer__image" src="images/computador.png">
+            </div>
+
+            <section>
+                <article>
+                    <img src="images/layers.png">
+                    <div>
+                        <h2>Dominando Z-index</h2>
+                        <p>
+                            Aprenda o poder do
+                            posicionamento e
+                            empilhamento de elementos.
+                        </p>
+                    </div>
+                </article>
+
+                <article>
+                    <img src="images/3d.png">
+                    <div>
+                        <h2>Camada Inferior</h2>
+                        <p>
+                            Esta camada está na
+                            camada mais baixa
+                            (z-index: 0).
+                        </p>
+                    </div>
+                </article>
+            </section>
+        </section>
+
+        <aside id="main__navegation">
             <nav>
                 <h2>NAVEGAÇÃO</h2>
                 <ul>
@@ -137,9 +174,9 @@
         </aside>
 
         <div id="main__page">
-            <div>
-                <span>1</span>
-                <section id="scrum">
+            <div class="main__step" id="scrum">
+                <span class="main__ball">1</span>
+                <section class="main__page-section">
                     <h2>1. Planejamento Ágil (Scrum)</h2>
                     <p>
                         O Scrum é um framework ágil para gerenciar projetos complexos, focando em entregas
@@ -188,9 +225,9 @@
                 </section>
             </div>
 
-            <div>
-                <span>2</span>
-                <section id="extremeprogramming">
+            <div class="main__step" id="extremeprogramming">
+                <span class="main__ball">2</span>
+                <section class="main__page-section">
                     <div>
                         <div>
                             <h2>2. Engenharia Extrema (XP)</h2>
@@ -237,9 +274,9 @@
                 </section>
             </div>
 
-            <div>
-                <span>3</span>
-                <section id="bdd">
+            <div class="main__step" id="bdd">
+                <span class="main__ball">3</span>
+                <section class="main__page-section">
                     <h2>3. Behavior-Driven Development (BDD)</h2>
                     <p>
                         BDD é uma prática que alinha o desenvolvimento de software com as necessidades do negócio.
@@ -255,9 +292,9 @@
                 </section>
             </div>
 
-            <div>
-                <span>4</span>
-                <section id="tdd">
+            <div class="main__step" id="tdd">
+                <span class="main__ball">4</span>
+                <section class="main__page-section">
                     <h2>4. Test-Driven Development (TDD)</h2>
                     <p>
                         TDD é uma abordagem onde os testes são escritos antes do código de produção.
@@ -282,9 +319,9 @@
                 </section>
             </div>
 
-            <div>
-                <span>5</span>
-                <section>
+            <div class="main__step">
+                <span class="main__ball">5</span>
+                <section class="main__page-section">
                     <h2>5. Métricas e Benefícios da Adoção</h2>
 
                     <table>
@@ -301,34 +338,34 @@
                                 <td>Taxa de Entrega</td>
                                 <td>45%</td>
                                 <td>92%</td>
-                                <td>104%</td>
+                                <td class="table__increase"><i class="fa-solid fa-arrow-up-long"></i> 104%</td>
                             </tr>
                             <tr>
                                 <td>Defeitos em Produção</td>
                                 <td>28%</td>
                                 <td>5%</td>
-                                <td>82%</td>
+                                <td class="table__increase"><i class="fa-solid fa-arrow-down-long"></i> 82%</td>
                             </tr>
                             <tr>
                                 <td>Satisfação do Cliente</td>
                                 <td>65%</td>
                                 <td>96%</td>
-                                <td>48%</td>
+                                <td class="table__increase"><i class="fa-solid fa-arrow-up-long"></i> 48%</td>
                             </tr>
                             <tr>
                                 <td>Tempo de Resposta</td>
                                 <td>14 dias</td>
                                 <td>3 dias</td>
-                                <td>79%</td>
+                                <td class="table__increase"><i class="fa-solid fa-arrow-down-long"></i> 79%</td>
                             </tr>
                         </tbody>
                     </table>
                 </section>
             </div>
 
-            <div>
-                <span>6</span>
-                <section>
+            <div class="main__step">
+                <span class="main__ball">6</span>
+                <section class="main__page-section">
                     <h2>6. Dúvidas Frequentes</h2>
                     <details>
                         <summary>Qual a diferença entre Scrum e XP?</summary>
@@ -371,9 +408,9 @@
                 </section>
             </div>
 
-            <div>
-                <span>7</span>
-                <section>
+            <div class="main__step">
+                <span class="main__ball">7</span>
+                <section class="main__page-section">
                     <h2>7. Fale Conosco</h2>
 
                     <div>
@@ -438,7 +475,7 @@
             </div>
 
             <div>
-                <section>
+                <section class="main__page-section">
                     <div>
                         <h2>Comece seu Desafio!</h2>
                         <p>
@@ -465,42 +502,6 @@
                 </section>
             </div>
         </div>
-        <section id="hero__section">
-            <div id="hero__banner">
-                <h1 id="hero__header-text">
-                    O Fluxo do
-                    <span id="hero__middle-text">Desenvolvimento</span>
-                    <span id="hero__footer-text">Moderno</span>
-                </h1>
-                <img id="computer__image" src="images/computador.png">
-            </div>
-
-            <section>
-                <article>
-                    <img src="images/layers.png">
-                    <div>
-                        <h2>Dominando Z-index</h2>
-                        <p>
-                            Aprenda o poder do
-                            posicionamento e
-                            empilhamento de elementos.
-                        </p>
-                    </div>
-                </article>
-
-                <article>
-                    <img src="images/3d.png">
-                    <div>
-                        <h2>Camada Inferior</h2>
-                        <p>
-                            Esta camada está na
-                            camada mais baixa
-                            (z-index: 0).
-                        </p>
-                    </div>
-                </article>
-            </section>
-        </section>
     </main>
 
     <footer>
