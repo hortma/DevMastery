@@ -4,7 +4,7 @@ Final project for the **Web Page Development with HTML and CSS** course at **Uni
 
 ## Showcase
 
-<img width="1823" height="958" alt="DevMastery preview" src="https://github.com/user-attachments/assets/8f06380d-2436-4b33-aaab-d555e3533401" />
+<img width="1724" height="958" alt="image" src="https://github.com/user-attachments/assets/3f689922-c2c8-4317-adb8-eec4b3e6c6a2" />
 
 ## Live Demo
 
