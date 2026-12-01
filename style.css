@@ -1,9 +1,6 @@
 /* ==================== TOKENS & RESET ==================== */
 
 :root {
-    --header__height: 65px;
-    --header__tablet-height: 180px;
-
     --brand__main: #3926e1;
     --brand__main-hover: #4b3be0;
     --brand__main-active: rgba(57, 38, 225, 0.1);
@@ -67,9 +64,14 @@ select {
 }
 
 html {
-    scroll-padding-top: calc(var(--header__height) + var(--space__md));
+    scroll-padding-top: clamp(85px, 12vw, 135px);
     scroll-behavior: smooth;
     overflow-x: hidden;
+}
+
+.timeline__step,
+.quiz {
+    scroll-margin-top: var(--space__md);
 }
 
 a {
@@ -800,11 +802,12 @@ textarea:focus {
 
 .contact__icon {
     flex-shrink: 0;
-    display: flex;
+    display: inline-flex;
     justify-content: center;
     align-items: center;
-    width: 56px;
+    min-width: 56px;
     height: 56px;
+    aspect-ratio: 1 / 1;
     border-radius: 50%;
     font-size: x-large;
     background-color: var(--surface__tint);
@@ -1108,7 +1111,7 @@ textarea:focus {
 
 @media (max-width: 1024px) {
     html {
-        scroll-padding-top: calc(var(--header__tablet-height) + var(--space__md));
+        scroll-padding-top: clamp(190px, 38vw, 250px);
     }
 
     .header {
