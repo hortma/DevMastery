@@ -320,23 +320,6 @@ textarea:focus {
     }
 }
 
-.user-menu__option {
-    display: flex;
-    align-items: center;
-    gap: var(--space__sm);
-    width: 100%;
-    padding: var(--space__sm);
-    border: 0;
-    border-radius: var(--radius__sm);
-    background-color: transparent;
-    color: var(--text__muted);
-    font-size: medium;
-    cursor: pointer;
-    transition:
-        background-color var(--transition__base),
-        color var(--transition__base);
-}
-
 .user-menu__option i {
     color: inherit;
 }
