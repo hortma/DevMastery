@@ -11,6 +11,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet">
     <script src="https://kit.fontawesome.com/4348ea3633.js" crossorigin="anonymous"></script>
 </head>
 
@@ -187,8 +190,8 @@
                         mudanças e maior transpência para todos.
                     </p>
 
-                    <div>
-                        <section>
+                    <div id="scrum__sections">
+                        <section class="scrum__section">
                             <i class="fa-solid fa-rectangle-list"></i>
                             <div>
                                 <h3>Product Backlog</h3>
@@ -200,7 +203,7 @@
                             </div>
                         </section>
 
-                        <section>
+                        <section class="scrum__section">
                             <i class="fa-solid fa-arrows-rotate"></i>
                             <div>
                                 <h3>Sprint</h3>
@@ -211,7 +214,7 @@
                             </div>
                         </section>
 
-                        <section>
+                        <section class="scrum__section">
                             <i class="fa-solid fa-user-group"></i>
                             <div>
                                 <h3>Daily Scrum</h3>
@@ -228,7 +231,7 @@
             <div class="main__step" id="extremeprogramming">
                 <span class="main__ball">2</span>
                 <section class="main__page-section">
-                    <div>
+                    <section id="xp__section">
                         <div>
                             <h2>2. Engenharia Extrema (XP)</h2>
                             <p>
@@ -240,7 +243,7 @@
                             </p>
                         </div>
                         <img src="images/xp.jpeg">
-                    </div>
+                    </section>
                     <ul>
                         <li>
                             <i class="fa-solid fa-circle-check"></i>
@@ -284,7 +287,7 @@
                         comunicação
                         entre desenvolvedores e stakeholders.
                     </p>
-                    <div>
+                    <div id="bdd__commands">
                         <p><b>Dado</b> que o usuário esta autenticado</p>
                         <p><b>Quando</b> ele acessa o painel principal</p>
                         <p><b>Então</b> ele deve ver o resumo das suas atividades</p>
@@ -300,7 +303,7 @@
                         TDD é uma abordagem onde os testes são escritos antes do código de produção.
                         O ciclo Red-Green-Refactor garante código funcional, seguro e de qualidade.
                     </p>
-                    <div>
+                    <div id="tdd__section">
                         <section>
                             <h3>Red</h3>
                             <p>Escreva um teste que falha.</p>
@@ -365,129 +368,170 @@
 
             <div class="main__step">
                 <span class="main__ball">6</span>
-                <section class="main__page-section">
-                    <h2>6. Dúvidas Frequentes</h2>
-                    <details>
-                        <summary>Qual a diferença entre Scrum e XP?</summary>
-                        <p>
-                            O Scrum foca na gestão e organização do fluxo de trabalho, enquanto o XP foca em práticas
-                            técnicas de engenharia de
-                            software.
-                        </p>
-                    </details>
-                    <details>
-                        <summary>Posso usar BDD sem TDD?</summary>
-                        <p>
-                            Sim, embora funcionem muito bem juntos: BDD valida o comportamento do negócio e TDD garante
-                            a qualidade das unidades de
-                            código.
-                        </p>
-                    </details>
-                    <details>
-                        <summary>Por que TDD melhora a qualidade?</summary>
-                        <p>
-                            Força o design modular desde o início e cria uma rede de segurança contra regressões.
-                        </p>
-                    </details>
-                    <details>
-                        <summary>Essas metodologias funcionam juntas?</summary>
-                        <p>
-                            Sim. É comum usar Scrum para gestão de sprints, XP para práticas de código, BDD para
-                            critérios de aceite e TDD nos
-                            testes unitários.
-                        </p>
-                    </details>
-                    <details>
-                        <summary>Por onde começar?</summary>
-                        <p>
-                            Comece adotando ciclos curtos de entrega, revisões de código e testes automatizados nas
-                            partes críticas do sistema.
-                        </p>
-                    </details>
+                <section class="main__page-section" id="faq">
+                    <div>
+                        <h2>6. Dúvidas Frequentes</h2>
+                        <ul>
+                            <li>
+                                <details>
+                                    <summary>Qual a diferença entre Scrum e XP? <i class="fa-solid fa-angle-down"></i>
+                                    </summary>
+                                    <p>
+                                        O Scrum foca na gestão e organização do fluxo de trabalho, enquanto o XP foca em
+                                        práticas
+                                        técnicas de engenharia de
+                                        software.
+                                    </p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>Posso usar BDD sem TDD? <i class="fa-solid fa-angle-down"></i></summary>
+                                    <p>
+                                        Sim, embora funcionem muito bem juntos: BDD valida o comportamento do negócio e
+                                        TDD
+                                        garante
+                                        a qualidade das unidades de
+                                        código.
+                                    </p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>Por que TDD melhora a qualidade? <i class="fa-solid fa-angle-down"></i>
+                                    </summary>
+                                    <p>
+                                        Força o design modular desde o início e cria uma rede de segurança contra
+                                        regressões.
+                                    </p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>Essas metodologias funcionam juntas? <i class="fa-solid fa-angle-down"></i>
+                                    </summary>
+                                    <p>
+                                        Sim. É comum usar Scrum para gestão de sprints, XP para práticas de código, BDD
+                                        para
+                                        critérios de aceite e TDD nos
+                                        testes unitários.
+                                    </p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>Por onde começar? <i class="fa-solid fa-angle-down"></i></summary>
+                                    <p>
+                                        Comece adotando ciclos curtos de entrega, revisões de código e testes
+                                        automatizados
+                                        nas
+                                        partes críticas do sistema.
+                                    </p>
+                                </details>
+                            </li>
+                        </ul>
+                    </div>
                     <img src="images/laptop.jpeg">
                 </section>
             </div>
 
-            <div class="main__step">
+            <div class="main__step" id="contact">
                 <span class="main__ball">7</span>
-                <section class="main__page-section">
+                <section class="main__page-section" id="contact-section">
                     <h2>7. Fale Conosco</h2>
+                    <div class="a">
+                        <section id="contact-section-header">
+                            <section id="z">
+                                <i class="fa-solid fa-envelope g" id="contact-section-icon"></i>
+                                <div id="x">
+                                    <h3>Tem alguma dúvida ou sugestão?</h3>
+                                    <p>
+                                        Nossa equipe está pronta
+                                        para ajudar você a evoluir
+                                        na sua jornada de aprendizado.
+                                    </p>
+                                </div>
+                            </section>
+                        </section>
 
-                    <div>
-                        <i class="fa-solid fa-envelope"></i>
-                        <h3>Tem alguma dúvida ou sugestão</h3>
-                        <p>
-                            Nossa equipe está pronta
-                            para ajudar você a evoluir
-                            na sua jornada de aprendizado.
-                        </p>
+                        <form method="POST" action="">
+                            <div class="e">
+                                <input class="c" type="text" name="nome" placeholder="Nome Completo" minlength="1"
+                                    maxlength="100" required>
+                                <input class="c" type="email" name="email" placeholder="E-mail Profissional"
+                                    maxlength="100" required>
+
+                                <input class="c" type="text" name="assunto" placeholder="Assunto" list="lista-assunto"
+                                    required>
+                                <input class="c" type="text" name="subtopico list=" placeholder="Subtópico"
+                                    list="lista-subtopico" required>
+                            </div>
+
+                            <datalist id="lista-assunto">
+                                <option value="Scrum e Agilidade">
+                                <option value="XP, TDD e BDD">
+                                <option value="Suporte Técnico"></option>
+                            </datalist>
+
+                            <datalist id="lista-subtopico">
+                                <option value="Dúvida de Conteúdo">
+                                <option value="Sugestão">
+                            </datalist>
+
+                            <textarea class="f" name="mensagem" placeholder="Mensagem" maxlength="400"></textarea>
+
+                            <fieldset class="d">
+                                <legend>Nível profissional:</legend>
+
+                                <label class="b">
+                                    <input name="nivelprofissional" type="radio" class="nivelprofissionalradio"
+                                        required>
+                                    Iniciante
+                                </label>
+
+                                <label class="b">
+                                    <input name="nivelprofissional" type="radio" class="nivelprofissionalradio"
+                                        required>
+                                    Intermediário
+                                </label>
+
+                                <label class="b">
+                                    <input name="nivelprofissional" type="radio" class="nivelprofissionalradio"
+                                        required>
+                                    Avançado
+                                </label>
+                            </fieldset>
+
+                            <label>
+                                <input type="checkbox" name="receberemails">
+                                Quero receber e-mails
+                            </label>
+
+                            <button class="btn" type="submit">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                Enviar Mensagem
+                            </button>
+                        </form>
                     </div>
-
-                    <form method="POST" action="">
-                        <input type="text" name="nome" placeholder="Nome Completo" minlength="1" maxlength="100"
-                            required>
-                        <input type="email" name="email" placeholder="E-mail Profissional" maxlength="100" required>
-
-                        <label for="navegador">Escolha ou digite um navegador:</label>
-                        <input type="text" name="assunto" placeholder="Assunto" list="lista-assunto" required>
-                        <input type="text" name="subtopico list=" placeholder="Subtópico" list="lista-subtopico"
-                            required>
-
-                        <datalist id="lista-assunto">
-                            <option value="Scrum e Agilidade">
-                            <option value="XP, TDD e BDD">
-                            <option value="Suporte Técnico"></option>
-                        </datalist>
-
-                        <datalist id="lista-subtopico">
-                            <option value="Dúvida de Conteúdo">
-                            <option value="Sugestão">
-                        </datalist>
-
-                        <textarea name="mensagem" placeholder="Mensagem" maxlength="400"></textarea>
-
-                        <label>
-                            <input name="nivelprofissional" type="radio" required>
-                            Iniciante
-                        </label>
-
-                        <label>
-                            <input name="nivelprofissional" type="radio" required>
-                            Intermediário
-                        </label>
-
-                        <label>
-                            <input name="nivelprofissional" type="radio" required>
-                            Avançado
-                        </label>
-
-                        <label>
-                            <input type="checkbox" name="receberemails">
-                            Quero receber e-mails
-                        </label>
-
-                        <button class="btn" type="submit">
-                            <i class="fa-solid fa-paper-plane"></i>
-                            Enviar Mensagem
-                        </button>
-                    </form>
                 </section>
             </div>
 
             <div>
-                <section class="main__page-section">
+                <section class="main__page-section" id="quiz">
                     <div>
-                        <h2>Comece seu Desafio!</h2>
-                        <p>
-                            Teste seus conhecimentos sobre as metodologias modernas
-                            e veja como está na sua compreensão sobre o assunto.
-                        </p>
-                    </div>
+                        <section>
+                            <h2>Comece seu Desafio!</h2>
+                            <p>
+                                Teste seus conhecimentos sobre as metodologias modernas
+                                e veja como está na sua compreensão sobre o assunto.
+                            </p>
+                        </section>
 
-                    <a class="btn" href="">
-                        <i class="fa-solid fa-circle-question"></i>
-                        Começar Quiz
-                    </a>
+                        <a class="btn" href="">
+                            <i class="fa-solid fa-circle-question"></i>
+                            Começar Quiz
+                        </a>
+                    </div>
 
                     <article>
                         <img src="images/livro.jpeg">
