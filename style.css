@@ -170,14 +170,6 @@ textarea:focus {
     background-color: var(--brand__secondary);
     display: flex;
     justify-content: space-between;
-    gap: 20px;
-    padding: 12px 32px;
-    background-color: var(--bg-dark);
-    color: var(--text-light);
-}
-
-.brand {
-    display: flex;
     align-items: center;
     gap: var(--space__md);
     padding: var(--space__md);
@@ -293,12 +285,38 @@ textarea:focus {
     padding: var(--space__md);
 }
 
+.user-menu__option {
+    display: flex;
+    align-items: center;
+    gap: var(--space__sm);
+    width: 100%;
+    padding: var(--space__sm);
+    border: 0;
+    border-radius: var(--radius__sm);
+    background-color: transparent;
+    color: var(--text__muted);
+    font-size: 0.5em;
+    cursor: pointer;
+    transition:
+        background-color var(--transition__base),
+        color var(--transition__base),
+        font-size var(--transition__fast);
+}
+
+.user-menu__popover:popover-open .user-menu__option {
+    font-size: medium;
+}
+
 @starting-style {
     .user-menu__popover:popover-open {
         margin-top: 0;
         opacity: 0;
         padding: 0;
         gap: 0;
+    }
+
+    .user-menu__popover:popover-open .user-menu__option {
+        font-size: 0.5em;
     }
 }
 
@@ -312,20 +330,15 @@ textarea:focus {
     border-radius: var(--radius__sm);
     background-color: transparent;
     color: var(--text__muted);
-    font-size: small;
+    font-size: medium;
     cursor: pointer;
     transition:
         background-color var(--transition__base),
-        color var(--transition__base),
-        font-size var(--transition__base);
+        color var(--transition__base);
 }
 
 .user-menu__option i {
     color: inherit;
-}
-
-.user-menu__popover:popover-open .user-menu__option {
-    font-size: medium;
 }
 
 .user-menu__option:hover,
@@ -541,6 +554,7 @@ textarea:focus {
 .scrum__card i {
     flex-shrink: 0;
     display: flex;
+    justify-content: center;
     align-items: center;
     width: 50px;
     height: 50px;
