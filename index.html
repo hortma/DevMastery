@@ -188,23 +188,23 @@
                     <span class="timeline__badge timeline__badge--green">2</span>
                     <section class="section-card">
                         <div class="xp__header">
+                            <h2>2. Engenharia Extrema (XP)</h2>
+                            <p> A Extreme Programming (XP) é uma abordagem ágil que visa melhorar a qualidade do
+                                software e a capacidade de resposta a mudanças. Baseia-se em valores como
+                                comunicação, simplicidade, feedback e coragem para criar software de alta qualidade.
+                            </p>
                             <div>
-                                <h2>2. Engenharia Extrema (XP)</h2>
-                                <p> A Extreme Programming (XP) é uma abordagem ágil que visa melhorar a qualidade do
-                                    software e a capacidade de resposta a mudanças. Baseia-se em valores como
-                                    comunicação, simplicidade, feedback e coragem para criar software de alta qualidade.
-                                </p>
+                                <ul class="xp__tags">
+                                    <li><i class="fa-solid fa-circle-check"></i> <span class="xp__tag-text">Programação em Par</span></li>
+                                    <li><i class="fa-solid fa-circle-check"></i> <span class="xp__tag-text">Testes Automatizados</span></li>
+                                    <li><i class="fa-solid fa-circle-check"></i> <span class="xp__tag-text">Integração Contínua</span></li>
+                                    <li><i class="fa-solid fa-circle-check"></i> <span class="xp__tag-text">Refatoração</span></li>
+                                    <li><i class="fa-solid fa-circle-check"></i> <span class="xp__tag-text">Simplicidade</span></li>
+                                    <li><i class="fa-solid fa-circle-check"></i> <span class="xp__tag-text">Feedback Contínuo</span></li>
+                                </ul>
+                                <img src="images/xp.jpeg" alt="Desenvolvedores praticando Extreme Programming">
                             </div>
-                            <img src="images/xp.jpeg" alt="Desenvolvedores praticando Extreme Programming">
                         </div>
-                        <ul class="xp__tags">
-                            <li><i class="fa-solid fa-circle-check"></i> Programação em Par</li>
-                            <li><i class="fa-solid fa-circle-check"></i> Testes Automatizados</li>
-                            <li><i class="fa-solid fa-circle-check"></i> Integração Contínua</li>
-                            <li><i class="fa-solid fa-circle-check"></i> Refatoração</li>
-                            <li><i class="fa-solid fa-circle-check"></i> Simplicidade</li>
-                            <li><i class="fa-solid fa-circle-check"></i> Feedback Contínuo</li>
-                        </ul>
                     </section>
                 </li>
                 <!-- Etapa 3: BDD -->
@@ -484,11 +484,27 @@
         </div>
     </footer>
     <dialog id="quiz__modal" popover="manual">
-        <button popovertarget="quiz__modal">X</button>
-        <h2>Lorem ipsum dolor</h2>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Numquam voluptatibus deleniti maxime perspiciatis et
-            mollitia minus laborum voluptatum ipsam, beatae illo maiores, fuga veritatis iure vero necessitatibus natus
-            totam ullam.</p>
+        <button class="btn btn__rounded" popovertarget="quiz__modal">X</button>
+        <form>
+            <h2>Começar Quiz</h2>
+            <label for="tema">Tema</label>
+            <input class="contact__input" type="text" name="tema" placeholder="Ex: Scrum e Agilidade" list="quiz__temas"
+                maxlength="50" required>
+            <label for="dificuldade">Dificuldade</label>
+            <input class="contact__input" type="text" name="dificuldade" placeholder="Ex: Médio"
+                list="quiz__dificuldade" maxlength="30" required>
+            <datalist id="quiz__temas">
+                <option value="Scrum e Agilidade"></option>
+                <option value="XP, TDD e BDD"></option>
+                <option value="Suporte Técnico"></option>
+            </datalist>
+            <datalist id="quiz__dificuldade">
+                <option value="Fácil"></option>
+                <option value="Médio"></option>
+                <option value="Difícil"></option>
+            </datalist>
+            <button class="btn" type="submit">Começar já!</button>
+        </form>
     </dialog>
 </body>
 

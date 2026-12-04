@@ -131,6 +131,13 @@ textarea:focus {
     transition: background-color var(--transition__base);
 }
 
+.btn__rounded {
+    border-radius: 100%;
+    aspect-ratio: 1/1;
+    width: 20px;
+    height: 20px;
+}
+
 .btn i {
     color: inherit;
 }
@@ -339,22 +346,54 @@ textarea:focus {
 /* ==================== QUIZ ==================== */
 
 #quiz__modal {
+    flex-direction: column;
+    align-items: end;
     margin: auto;
     padding: var(--space__md);
     border: 0;
     border-radius: var(--radius__md);
     overscroll-behavior: contain;
+    gap: var(--space__md);
+    opacity: 0;
+    transition:
+        opacity var(--transition__fast);
+}
+
+@starting-style {
+    #quiz__modal {
+        opacity: 0;
+    }
+
+    #quiz__modal::backdrop {
+        opacity: 0;
+    }
+}
+
+#quiz__modal form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space__md);
+    padding: var(--space__md);
+}
+
+#quiz__modal input {
+    width: 100%;
 }
 
 #quiz__modal:popover-open {
     display: flex;
-    flex-direction: column;
-    gap: var(--space__md);
+    opacity: 1;
 }
 
 #quiz__modal::backdrop {
     background-color: #000;
-    opacity: 0.75;
+    opacity: 0;
+    transition:
+        opacity var(--transition__fast);
+}
+
+html:has(#quiz__modal:popover-open) #quiz__modal::backdrop {
+    opacity: 0;
 }
 
 html:has(#quiz__modal:popover-open) {
@@ -613,6 +652,7 @@ body:has(#quiz__modal:popover-open)> :is(header, main, footer) {
 
 .xp__header {
     display: flex;
+    flex-direction: column;
     gap: var(--space__md);
 }
 
@@ -631,8 +671,14 @@ body:has(#quiz__modal:popover-open)> :is(header, main, footer) {
 
 .xp__tags {
     display: flex;
+    flex-direction: column;
     flex-wrap: wrap;
     gap: var(--space__md);
+}
+
+.xp__tag {
+    display: flex;
+    width: 50%;
 }
 
 .xp__tags li {
@@ -645,10 +691,19 @@ body:has(#quiz__modal:popover-open)> :is(header, main, footer) {
     background-color: var(--surface__tint);
     font-size: small;
     font-weight: bold;
+    width: min-content;
 }
 
 .xp__tags i {
     color: var(--color__green);
+}
+
+.xp__tags span {
+    display: none;
+}
+
+html:has(.xp__tags li:hover) .xp__tags span{
+    display: flex;
 }
 
 /* Etapa 3: BDD */
