@@ -80,7 +80,7 @@
                         <i class="fa-solid fa-moon"></i> Acessibilidade </a>
                 </li>
                 <li>
-                    <form method="POST" action="">
+                    <form method="POST">
                         <button class="user-menu__option user-menu__option--danger" type="submit">
                             <i class="fa-solid fa-power-off"></i> Sair </button>
                     </form>
@@ -137,7 +137,7 @@
             </nav>
             <section>
                 <h2>AÇÃO</h2>
-                <button class="btn" href="#quiz" popovertarget="quiz__modal">
+                <button class="btn" popovertarget="quiz__modal">
                     <i class="fa-solid fa-circle-question"></i> Começar Quiz </button>
             </section>
             <article class="quiz__card">
@@ -370,10 +370,10 @@
                                         aprendizado. </p>
                                 </div>
                             </div>
-                            <form class="contact__form" method="POST" action="">
+                            <form class="contact__form" method="POST">
                                 <div class="contact__fields">
                                     <input class="contact__input" type="text" name="nome" placeholder="Nome Completo"
-                                        minlength="1" maxlength="100" required>
+                                        minlength="1" maxlength="100" autocomplete="given-name" required>
                                     <input class="contact__input" type="email" name="email"
                                         placeholder="E-mail Profissional" maxlength="100" required>
                                     <input class="contact__input" type="text" name="assunto" placeholder="Assunto"
@@ -393,18 +393,22 @@
                                 <textarea name="mensagem" placeholder="Mensagem" maxlength="400"></textarea>
                                 <fieldset class="contact__radio-group">
                                     <legend>Nível profissional:</legend>
-                                    <label class="contact__check">
-                                        <input type="radio" name="nivelprofissional" value="iniciante" required>
+                                    <label for="iniciante" class="contact__check">
+                                        <input type="radio" name="nivelprofissional" id="iniciante" value="iniciante"
+                                            required checked>
                                         Iniciante </label>
-                                    <label class="contact__check">
-                                        <input type="radio" name="nivelprofissional" value="intermediario" required>
+                                    <label for="intermediario" class="contact__check">
+                                        <input type="radio" name="nivelprofissional" id="intermediario"
+                                            value="intermediario" required>
                                         Intermediário </label>
-                                    <label class="contact__check">
-                                        <input type="radio" name="nivelprofissional" value="avancado" required> Avançado
+                                    <label for="avancado" class="contact__check">
+                                        <input type="radio" name="nivelprofissional" id="avancado" value="avancado"
+                                            required> Avançado
                                     </label>
                                 </fieldset>
-                                <label class="contact__check">
-                                    <input type="checkbox" name="receberemails"> Quero receber e-mails </label>
+                                <label for="receberemails" class="contact__check">
+                                    <input type="checkbox" name="receberemails" id="receberemails"> Quero receber
+                                    e-mails </label>
                                 <button class="btn" type="submit">
                                     <i class="fa-solid fa-paper-plane"></i> Enviar Mensagem </button>
                             </form>
@@ -420,7 +424,7 @@
                         <p> Teste seus conhecimentos sobre as metodologias modernas e veja como está na sua compreensão
                             sobre o assunto. </p>
                     </div>
-                    <button class="btn quiz__cta" href="#quiz" popovertarget="quiz__modal">
+                    <button class="btn quiz__cta" popovertarget="quiz__modal">
                         <i class="fa-solid fa-circle-question"></i> Começar Quiz </button>
                 </div>
             </section>
@@ -471,7 +475,7 @@
                     <li><a href="#">Contribua</a></li>
                 </ul>
             </nav>
-            <form class="footer__newsletter" method="POST" action="">
+            <form class="footer__newsletter" method="POST">
                 <h2>Newsletter</h2>
                 <p>Receba conteúdos e novidades exclusivas toda semana.</p>
                 <div class="footer__newsletter-group">
@@ -495,13 +499,13 @@
     </footer>
     <dialog id="quiz__modal" popover="manual">
         <button class="btn btn__rounded" id="quiz__close" popovertarget="quiz__modal">X</button>
-        <form method="POST" action="">
+        <form method="POST">
             <h2>Começar Quiz</h2>
             <label for="tema">Tema</label>
-            <input class="contact__input" type="text" name="tema" placeholder="Ex: Scrum e Agilidade" list="quiz__temas"
-                maxlength="50" required>
+            <input class="contact__input" type="text" id="tema" name="tema" placeholder="Ex: Scrum e Agilidade"
+                list="quiz__temas" maxlength="50" required>
             <label for="dificuldade">Dificuldade</label>
-            <input class="contact__input" type="text" name="dificuldade" placeholder="Ex: Médio"
+            <input class="contact__input" type="text" id="dificuldade" name="dificuldade" placeholder="Ex: Médio"
                 list="quiz__dificuldade" maxlength="30" required>
             <datalist id="quiz__temas">
                 <option value="Scrum e Agilidade"></option>
