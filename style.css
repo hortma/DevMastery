@@ -426,6 +426,12 @@ textarea:focus {
     background-color: var(--brand__secondary);
 }
 
+@media (min-width: 1025px) {
+    .hero {
+        max-height: 300px;
+    }
+}
+
 .hero::before {
     content: "";
     position: absolute;
@@ -440,7 +446,7 @@ textarea:focus {
     position: relative;
     min-width: 0;
     min-height: 0;
-    padding-block: clamp(12px, 4cqw, 28px);
+    padding-block: clamp(12px, 2.5cqw, 20px);
     display: grid;
     place-items: center;
     container-type: inline-size;
@@ -474,13 +480,13 @@ textarea:focus {
 .hero__title-top {
     right: 24%;
     position: relative;
-    font-size: 7cqw;
+    font-size: clamp(.5rem, 5.5cqw, 2.75rem);
     color: var(--text__light);
 }
 
 .hero__title-middle {
     position: relative;
-    font-size: 13cqw;
+    font-size: clamp(1.8rem, 10.5cqw, 5.1rem);
     background: linear-gradient(45deg, var(--brand__main), var(--color__blue)) text;
     color: transparent;
 }
@@ -488,7 +494,7 @@ textarea:focus {
 .hero__title-bottom {
     position: relative;
     left: 22%;
-    font-size: 11cqw;
+    font-size: clamp(1.3rem, 8.8cqw, 4.3rem);
     background: linear-gradient(80deg, var(--text__light), var(--brand__main)) text;
     color: transparent;
 }
