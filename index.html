@@ -193,14 +193,24 @@
                                 software e a capacidade de resposta a mudanças. Baseia-se em valores como
                                 comunicação, simplicidade, feedback e coragem para criar software de alta qualidade.
                             </p>
-                            <div>
+                            <div class="xp__cloud">
                                 <ul class="xp__tags">
-                                    <li><i class="fa-solid fa-circle-check"></i> <span class="xp__tag-text">Programação em Par</span></li>
-                                    <li><i class="fa-solid fa-circle-check"></i> <span class="xp__tag-text">Testes Automatizados</span></li>
-                                    <li><i class="fa-solid fa-circle-check"></i> <span class="xp__tag-text">Integração Contínua</span></li>
-                                    <li><i class="fa-solid fa-circle-check"></i> <span class="xp__tag-text">Refatoração</span></li>
-                                    <li><i class="fa-solid fa-circle-check"></i> <span class="xp__tag-text">Simplicidade</span></li>
-                                    <li><i class="fa-solid fa-circle-check"></i> <span class="xp__tag-text">Feedback Contínuo</span></li>
+                                    <li tabindex="0"><i class="fa-solid fa-circle-check"></i> <span
+                                            class="xp__tag-text">Programação
+                                            em Par</span></li>
+                                    <li tabindex="0"><i class="fa-solid fa-circle-check"></i> <span
+                                            class="xp__tag-text">Testes
+                                            Automatizados</span></li>
+                                    <li tabindex="0"><i class="fa-solid fa-circle-check"></i> <span
+                                            class="xp__tag-text">Integração
+                                            Contínua</span></li>
+                                    <li tabindex="0"><i class="fa-solid fa-circle-check"></i> <span
+                                            class="xp__tag-text">Refatoração</span></li>
+                                    <li tabindex="0"><i class="fa-solid fa-circle-check"></i> <span
+                                            class="xp__tag-text">Simplicidade</span></li>
+                                    <li tabindex="0"><i class="fa-solid fa-circle-check"></i> <span
+                                            class="xp__tag-text">Feedback
+                                            Contínuo</span></li>
                                 </ul>
                                 <img src="images/xp.jpeg" alt="Desenvolvedores praticando Extreme Programming">
                             </div>
@@ -484,8 +494,8 @@
         </div>
     </footer>
     <dialog id="quiz__modal" popover="manual">
-        <button class="btn btn__rounded" popovertarget="quiz__modal">X</button>
-        <form>
+        <button class="btn btn__rounded" id="quiz__close" popovertarget="quiz__modal">X</button>
+        <form method="POST" action="">
             <h2>Começar Quiz</h2>
             <label for="tema">Tema</label>
             <input class="contact__input" type="text" name="tema" placeholder="Ex: Scrum e Agilidade" list="quiz__temas"

@@ -1,5 +1,3 @@
-/* ==================== TOKENS & RESET ==================== */
-
 :root {
     --brand__main: #3926e1;
     --brand__main-hover: #4b3be0;
@@ -8,7 +6,7 @@
     --brand__secondary: #000A24;
     --brand__secondary-hover: #1e2a47;
 
-    --surface__tint: rgba(92, 108, 255, 0.1);
+    --surface__tint: rgb(218, 222, 255);
     --surface__hover: rgba(0, 0, 0, 0.08);
 
     --border__light: rgba(255, 255, 255, 0.1);
@@ -346,8 +344,9 @@ textarea:focus {
 /* ==================== QUIZ ==================== */
 
 #quiz__modal {
+    width: clamp(200px, 50%, 300px);
     flex-direction: column;
-    align-items: end;
+    align-items: center;
     margin: auto;
     padding: var(--space__md);
     border: 0;
@@ -356,28 +355,13 @@ textarea:focus {
     gap: var(--space__md);
     opacity: 0;
     transition:
-        opacity var(--transition__fast);
+        opacity var(--transition__fast),
+        display var(--transition__fast) allow-discrete,
+        overlay var(--transition__fast) allow-discrete;
 }
 
-@starting-style {
-    #quiz__modal {
-        opacity: 0;
-    }
-
-    #quiz__modal::backdrop {
-        opacity: 0;
-    }
-}
-
-#quiz__modal form {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space__md);
-    padding: var(--space__md);
-}
-
-#quiz__modal input {
-    width: 100%;
+#quiz__close {
+    align-self: flex-end;
 }
 
 #quiz__modal:popover-open {
@@ -389,19 +373,35 @@ textarea:focus {
     background-color: #000;
     opacity: 0;
     transition:
-        opacity var(--transition__fast);
+        opacity var(--transition__fast),
+        display var(--transition__fast) allow-discrete,
+        overlay var(--transition__fast) allow-discrete;
 }
 
-html:has(#quiz__modal:popover-open) #quiz__modal::backdrop {
-    opacity: 0;
+#quiz__modal:popover-open::backdrop {
+    opacity: 0.5;
 }
 
-html:has(#quiz__modal:popover-open) {
-    overflow: hidden;
+@starting-style {
+    #quiz__modal:popover-open {
+        opacity: 0;
+    }
+
+    #quiz__modal:popover-open::backdrop {
+        opacity: 0;
+    }
 }
 
-body:has(#quiz__modal:popover-open)> :is(header, main, footer) {
-    interactivity: inert;
+#quiz__modal form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space__md);
+    padding: var(--space__md);
+}
+
+#quiz__modal input {
+    width: 100%;
 }
 
 /* ==================== LAYOUT PRINCIPAL (3 COLUNAS) ==================== */
@@ -420,7 +420,7 @@ body:has(#quiz__modal:popover-open)> :is(header, main, footer) {
     overflow: clip;
     display: grid;
     align-items: center;
-    grid-template-columns: 2fr 350px;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 350px);
     gap: var(--space__md);
     padding: var(--space__md);
     background-color: var(--brand__secondary);
@@ -433,20 +433,19 @@ body:has(#quiz__modal:popover-open)> :is(header, main, footer) {
     z-index: -1;
     background: url("/images/fundo.jpeg") center / cover;
     opacity: 0.3;
-    filter: blur(7px);
+    filter: blur(2px);
 }
 
 .hero__banner {
     position: relative;
-    flex: 1;
     min-width: 0;
     min-height: 0;
+    padding-block: clamp(12px, 4cqw, 28px);
     display: grid;
     place-items: center;
     container-type: inline-size;
     grid-template-rows: minmax(0, 1fr);
     grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
 }
 
 .hero__banner>* {
@@ -473,17 +472,22 @@ body:has(#quiz__modal:popover-open)> :is(header, main, footer) {
 }
 
 .hero__title-top {
+    right: 24%;
+    position: relative;
     font-size: 7cqw;
     color: var(--text__light);
 }
 
 .hero__title-middle {
+    position: relative;
     font-size: 13cqw;
     background: linear-gradient(45deg, var(--brand__main), var(--color__blue)) text;
     color: transparent;
 }
 
 .hero__title-bottom {
+    position: relative;
+    left: 22%;
     font-size: 11cqw;
     background: linear-gradient(80deg, var(--text__light), var(--brand__main)) text;
     color: transparent;
@@ -493,7 +497,6 @@ body:has(#quiz__modal:popover-open)> :is(header, main, footer) {
     display: flex;
     flex-direction: column;
     gap: var(--space__md);
-    padding: var(--space__md);
 }
 
 .hero__card {
@@ -511,23 +514,24 @@ body:has(#quiz__modal:popover-open)> :is(header, main, footer) {
     display: flex;
     flex-direction: column;
     flex-wrap: wrap;
+    min-width: 0;
 }
 
 .hero__card img {
     flex-shrink: 0;
-    width: 50px;
-    height: 50px;
+    width: clamp(36px, 9vw, 50px);
+    height: clamp(36px, 9vw, 50px);
     object-fit: cover;
 }
 
 .hero__card h2 {
-    font-size: medium;
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
     color: var(--text__light);
     margin-bottom: 2px;
 }
 
 .hero__card p {
-    font-size: small;
+    font-size: clamp(0.75rem, 2vw, 0.875rem);
     color: var(--text__light);
     line-height: 1.3;
 }
@@ -656,42 +660,47 @@ body:has(#quiz__modal:popover-open)> :is(header, main, footer) {
     gap: var(--space__md);
 }
 
-.xp__header div {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space__md);
+.xp__cloud {
+    container-type: inline-size;
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    margin-inline: auto;
 }
 
-.xp__header img {
-    width: 50%;
-    max-width: 300px;
+.xp__cloud img {
+    display: block;
+    width: 100%;
+    opacity: 0.3;
     object-fit: contain;
     border-radius: var(--radius__sm);
 }
 
 .xp__tags {
-    display: flex;
-    flex-direction: column;
-    flex-wrap: wrap;
-    gap: var(--space__md);
-}
-
-.xp__tag {
-    display: flex;
-    width: 50%;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
 }
 
 .xp__tags li {
+    position: absolute;
     display: flex;
     align-items: center;
-    gap: var(--space__sm);
-    padding: var(--space__sm);
+    width: max-content;
+    padding: clamp(3px, 1.1cqw, var(--space__sm)) clamp(5px, 1.8cqw, var(--space__md));
     border: 1px solid var(--border__dark);
     border-radius: var(--radius__sm);
-    background-color: var(--surface__tint);
-    font-size: small;
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(4px);
+    font-size: clamp(0.65rem, 3.2cqw, 1.05rem);
     font-weight: bold;
-    width: min-content;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.xp__tags li:hover,
+.xp__tags li:focus-within {
+    z-index: 2;
 }
 
 .xp__tags i {
@@ -699,11 +708,56 @@ body:has(#quiz__modal:popover-open)> :is(header, main, footer) {
 }
 
 .xp__tags span {
-    display: none;
+    display: inline-block;
+    max-width: 0px;
+    margin-left: 0px;
+    overflow: hidden;
+    white-space: nowrap;
+    transition:
+        max-width calc(var(--chars) * 10ms) steps(var(--chars), end),
+        margin-left var(--transition__fast);
 }
 
-html:has(.xp__tags li:hover) .xp__tags span{
-    display: flex;
+.xp__tags li:hover span,
+.xp__tags li:focus-within span {
+    max-width: calc(var(--chars) * 0.9ch);
+    margin-left: clamp(3px, 1.1cqw, var(--space__sm));
+}
+
+.xp__tags li:nth-child(1) {
+    --chars: 18;
+    top: 49%;
+    left: 46%;
+}
+
+.xp__tags li:nth-child(2) {
+    --chars: 20;
+    bottom: 72%;
+    left: 62%;
+}
+
+.xp__tags li:nth-child(3) {
+    --chars: 19;
+    top: 44%;
+    left: 4%;
+}
+
+.xp__tags li:nth-child(4) {
+    --chars: 11;
+    top: 18%;
+    left: 38%;
+}
+
+.xp__tags li:nth-child(5) {
+    --chars: 12;
+    bottom: 19%;
+    left: 74%;
+}
+
+.xp__tags li:nth-child(6) {
+    --chars: 17;
+    bottom: 12%;
+    left: 17%;
 }
 
 /* Etapa 3: BDD */
@@ -1011,6 +1065,14 @@ html:has(.xp__tags li:hover) .xp__tags span{
     border-radius: var(--radius__sm);
 }
 
+html:has(#quiz__modal:popover-open) {
+    overflow: hidden;
+}
+
+body:has(#quiz__modal:popover-open)> :is(.header, .layout, .footer) {
+    interactivity: inert;
+}
+
 /* ==================== BARRA LATERAL DIREITA ==================== */
 
 .sidebar {
@@ -1203,8 +1265,6 @@ html:has(.xp__tags li:hover) .xp__tags span{
 
 /* ==================== RESPONSIVIDADE ==================== */
 
-/*
-
 @media (max-width: 1300px) {
     .layout {
         grid-template-columns: 210px minmax(0, 1fr) 230px;
@@ -1221,8 +1281,18 @@ html:has(.xp__tags li:hover) .xp__tags span{
 }
 
 @media (max-width: 1024px) {
+
     html {
         scroll-padding-top: clamp(190px, 38vw, 250px);
+    }
+
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero__cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .header {
@@ -1295,6 +1365,10 @@ html:has(.xp__tags li:hover) .xp__tags span{
         width: 100%;
     }
 
+    .hero__cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     .quiz {
         margin-left: 0;
     }
@@ -1320,5 +1394,3 @@ html:has(.xp__tags li:hover) .xp__tags span{
         text-align: center;
     }
 }
-
-*/
