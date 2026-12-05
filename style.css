@@ -437,7 +437,7 @@ textarea:focus {
     position: absolute;
     inset: -50px;
     z-index: -1;
-    background: url("/images/fundo.jpeg") center / cover;
+    background: url("./images/fundo.jpg") center / cover;
     opacity: 0.3;
     filter: blur(2px);
 }
