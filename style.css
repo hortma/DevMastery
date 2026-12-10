@@ -426,16 +426,11 @@ textarea:focus {
     background-color: var(--brand__secondary);
 }
 
-@media (min-width: 1025px) {
-    .hero {
-        max-height: 300px;
-    }
-}
-
 .hero::before {
     content: "";
     position: absolute;
-    inset: -50px;
+    inset: 0;
+    /* ^^ por algum motivo, sem essa propriedade, o background desaparece */
     z-index: -1;
     background: url("./images/fundo.jpg") center / cover;
     opacity: 0.3;
@@ -500,8 +495,8 @@ textarea:focus {
 }
 
 .hero__cards {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-rows: 1fr;
     gap: var(--space__md);
 }
 
@@ -642,6 +637,7 @@ textarea:focus {
 
 .scrum__card i {
     flex-shrink: 0;
+    /* ^^ Não encolhe */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -731,7 +727,7 @@ textarea:focus {
 }
 
 .xp__tags li:nth-child(1) {
-    --chars: 18;
+    --chars: 19;
     top: 49%;
     left: 46%;
 }
@@ -791,17 +787,17 @@ textarea:focus {
 /* Etapa 4: TDD */
 
 .tdd__flow {
-    display: flex;
-    align-items: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
     gap: var(--space__md);
 }
 
 .tdd__arrow {
+    place-self: center;
     color: var(--color__blue);
 }
 
 .tdd__step {
-    flex: 1;
     display: flex;
     flex-direction: column;
     gap: var(--space__sm);
@@ -1079,7 +1075,7 @@ body:has(#quiz__modal:popover-open)> :is(.header, .layout, .footer) {
     interactivity: inert;
 }
 
-/* ==================== BARRA LATERAL DIREITA ==================== */
+/* ==================== BARRA LATERAL ESQUERDA ==================== */
 
 .sidebar {
     display: flex;
@@ -1271,21 +1267,6 @@ body:has(#quiz__modal:popover-open)> :is(.header, .layout, .footer) {
 
 /* ==================== RESPONSIVIDADE ==================== */
 
-@media (max-width: 1300px) {
-    .layout {
-        grid-template-columns: 210px minmax(0, 1fr) 230px;
-    }
-
-    .contact__body {
-        flex-direction: column;
-    }
-
-    .contact__info {
-        flex-basis: auto;
-        width: 100%;
-    }
-}
-
 @media (max-width: 1024px) {
 
     html {
@@ -1293,11 +1274,11 @@ body:has(#quiz__modal:popover-open)> :is(.header, .layout, .footer) {
     }
 
     .hero {
+        max-height: 300px;
         grid-template-columns: minmax(0, 1fr);
     }
 
     .hero__cards {
-        display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -1380,7 +1361,7 @@ body:has(#quiz__modal:popover-open)> :is(.header, .layout, .footer) {
     }
 
     .tdd__flow {
-        flex-direction: column;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tdd__arrow {
